@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Kerjasama | IMMAPA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --accent: #1E3A8A;
+      --accent-light: #EFF6FF;
+      --accent-mid: #3B82F6;
+      --surface: #fff;
+      --bg: #F0F4FF;
+      --border: rgba(0,0,0,0.08);
+      --text: #0F172A;
+      --muted: #64748B;
+      --green: #10b981;
+      --green-bg: #ECFDF5;
+      --red: #ef4444;
+      --red-bg: #FEF2F2;
+      --amber: #f59e0b;
+      --amber-bg: #FFFBEB;
+      --purple: #8b5cf6;
+      --purple-bg: #F5F3FF;
+    }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .layout { display: flex; min-height: 100vh; }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar { width: 220px; background: #1A1953; padding: 20px 0; display: flex; flex-direction: column; gap: 2px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; }
+    .sidebar-logo { padding: 0 20px 16px; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 8px; }
+    .sidebar-logo span { font-size: 20px; font-weight: 700; color: #fff; letter-spacing: -0.5px; }
+    .sidebar-logo small { display: block; font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+    .nav-section { padding: 8px 20px 6px; font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 20px; color: rgba(255,255,255,0.7); font-size: 13px; font-weight: 500; text-decoration: none; transition: all 0.15s; }
+    .nav-item i { font-size: 18px; flex-shrink: 0; }
+    .nav-item:hover { background: rgba(255,255,255,0.07); color: #fff; }
+    .nav-item.active { background: rgba(59,130,246,0.2); color: #93C5FD; font-weight: 600; border-right: 3px solid #3B82F6; }
+
+    /* ===== MAIN ===== */
+    .main { flex: 1; padding: 28px; overflow: auto; }
+    .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .page-title { font-size: 22px; font-weight: 700; }
+    .page-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+    /* ===== METRICS ===== */
+    .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 24px; }
+    .metric-card { background: var(--surface); border-radius: 14px; padding: 18px; border: 1px solid var(--border); }
+    .metric-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .metric-icon i { font-size: 20px; }
+    .metric-val { font-size: 14px; font-weight: 700; line-height: 1.4; word-break: break-all; }
+    .metric-val.empty { color: var(--muted); font-weight: 400; font-style: italic; font-size: 13px; }
+    .metric-label { font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 4px; }
+    .metric-trend { font-size: 11px; font-weight: 600; margin-top: 6px; }
+
+    /* ===== PREVIEW CARDS ===== */
+    .preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 24px; }
+
+    .preview-card { background: var(--surface); border-radius: 16px; border: 1px solid var(--border); overflow: hidden; }
+    .preview-card-header { padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+    .platform-icon { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .platform-icon i { font-size: 18px; }
+    .platform-name { font-size: 13px; font-weight: 700; }
+    .platform-sub { font-size: 11px; color: var(--muted); }
+    .preview-body { padding: 20px; }
+
+    /* Guidebook preview box */
+    .pdf-preview-box {
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .pdf-preview-box.has-link {
+      border-color: var(--purple);
+      background: var(--purple-bg);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .pdf-preview-box.has-link:hover { background: #EDE9FE; }
+    .pdf-icon-wrap {
+      width: 56px; height: 56px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pdf-icon-wrap i { font-size: 28px; }
+    .pdf-label { font-size: 13px; font-weight: 600; }
+    .pdf-sub { font-size: 11px; color: var(--muted); }
+    .pdf-url-badge {
+      font-size: 11px; color: var(--purple);
+      background: #fff;
+      border: 1px solid #DDD6FE;
+      border-radius: 20px;
+      padding: 4px 12px;
+      word-break: break-all;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Form link preview */
+    .link-preview-box {
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .link-preview-box.has-link {
+      border-color: var(--green);
+      background: var(--green-bg);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .link-preview-box.has-link:hover { background: #D1FAE5; }
+    .link-icon-wrap {
+      width: 56px; height: 56px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .link-icon-wrap i { font-size: 28px; }
+    .link-url-badge {
+      font-size: 11px; color: var(--green);
+      background: #fff;
+      border: 1px solid #A7F3D0;
+      border-radius: 20px;
+      padding: 4px 12px;
+      word-break: break-all;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* ===== FORM CARD ===== */
+    .form-card { background: var(--surface); border-radius: 16px; border: 1px solid var(--border); margin-bottom: 24px; }
+    .form-card-header { padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .form-card-title { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .form-card-title i { color: var(--accent); }
+    .form-card-body { padding: 24px; }
+
+    .form-section-label {
+      font-size: 11px; font-weight: 700; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .form-section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .form-section-label:not(:first-child) { margin-top: 24px; }
+
+    .field { margin-bottom: 0; }
+    .field label { font-size: 11px; font-weight: 600; color: var(--muted); display: block; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .input-wrap { position: relative; }
+    .input-wrap .input-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: 18px; color: var(--muted); pointer-events: none; }
+    .input-wrap input {
+      width: 100%; padding: 10px 12px 10px 38px;
+      border: 1px solid var(--border); border-radius: 10px;
+      font-size: 13px; font-family: inherit;
+      background: var(--bg); color: var(--text);
+      outline: none; transition: border 0.15s;
+    }
+    .input-wrap input:focus { border-color: var(--accent-mid); }
+    .field .hint { font-size: 11px; color: var(--muted); margin-top: 5px; line-height: 1.5; }
+
+    .btn-save {
+      background: var(--accent); color: #fff; border: none;
+      padding: 10px 28px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      font-family: inherit; transition: opacity 0.15s;
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 24px;
+    }
+    .btn-save:hover { opacity: 0.85; }
+
+    .save-status-badge {
+      background: var(--amber-bg); color: var(--amber);
+      font-size: 11px; font-weight: 600;
+      padding: 3px 10px; border-radius: 20px;
+      display: none;
+    }
+
+    /* ===== INFO BANNER ===== */
+    .info-banner {
+      background: var(--accent-light);
+      border: 1px solid #BFDBFE;
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .info-banner i { font-size: 20px; color: var(--accent-mid); flex-shrink: 0; margin-top: 1px; }
+    .info-banner-text { font-size: 12px; color: var(--accent); line-height: 1.6; }
+    .info-banner-text strong { font-weight: 700; }
+
+    /* ===== TOAST ===== */
+    .toast { position: fixed; bottom: 24px; right: 24px; background: #1a1a2e; color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 8px; transform: translateY(80px); opacity: 0; transition: all 0.3s; z-index: 999; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.success i { color: var(--green); }
+    .toast.error i { color: var(--red); }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <span>IMMAPA</span>
+      <small>Admin Panel</small>
+    </div>
+    <div class="nav-section">Menu</div>
+    <a href="dashboard.html" class="nav-item"><i class="ti ti-layout-dashboard"></i>Dashboard</a>
+    <a href="proker.html" class="nav-item"><i class="ti ti-calendar-event"></i>Proker</a>
+    <a href="cerita.html" class="nav-item"><i class="ti ti-book"></i>Cerita</a>
+    <a href="gallery.html" class="nav-item"><i class="ti ti-photo"></i>Galeri</a>
+    <a href="oprec.html" class="nav-item"><i class="ti ti-users"></i>Oprec</a>
+    <a href="struktur.html" class="nav-item"><i class="ti ti-sitemap"></i>Struktural</a>
+    <a href="prestasi.html" class="nav-item"><i class="ti ti-trophy"></i>Prestasi</a>
+    <div class="nav-section">Konten</div>
+    <a href="media.html" class="nav-item"><i class="ti ti-player-play"></i>Media</a>
+    <a href="katalog.html" class="nav-item"><i class="ti ti-shopping-bag"></i>Katalog</a>
+    <a href="faq.html" class="nav-item"><i class="ti ti-help-circle"></i>FAQ</a>
+    <a href="kerjasama.html" class="nav-item active"><i class="ti ti-heart-handshake"></i>Kerjasama</a>
+    <a href="contact.html" class="nav-item"><i class="ti ti-mail"></i>Contact</a>
+    <div style="flex:1"></div>
+    <div style="padding: 0 16px 20px;">
+      <button onclick="konfirmasiLogout()" style="width:100%;display:flex;align-items:center;justify-content:center;margin-top:15px;gap:8px;padding:10px 16px;background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:10px;font-size:13px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:all 0.15s;"
+        onmouseover="this.style.background='rgba(255,255,255,0.18)';this.style.borderColor='rgba(255,255,255,0.4)'"
+        onmouseout="this.style.background='rgba(255,255,255,0.1)';this.style.borderColor='rgba(255,255,255,0.2)'">
+        <i class="ti ti-logout" style="font-size:17px"></i>Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL LOGOUT -->
+  <div id="logoutModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:1000;align-items:center;justify-content:center;">
+    <div style="background:#fff;border-radius:16px;padding:28px;width:320px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.2);">
+      <div style="width:52px;height:52px;background:#FEF2F2;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+        <i class="ti ti-logout" style="font-size:24px;color:#ef4444"></i>
+      </div>
+      <div style="font-size:16px;font-weight:700;margin-bottom:8px">Yakin ingin logout?</div>
+      <div style="font-size:13px;color:#64748B;margin-bottom:24px">Kamu akan keluar dari Admin Panel IMMAPA.</div>
+      <div style="display:flex;gap:10px;">
+        <button onclick="tutupModal()" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.1);background:transparent;color:#64748B;font-size:13px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">Batal</button>
+        <a href="login.html" style="flex:1;padding:10px;border-radius:10px;background:#ef4444;color:#fff;font-size:13px;font-weight:600;text-decoration:none;display:flex;align-items:center;justify-content:center;">Ya, Logout</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <!-- HEADER -->
+    <div class="page-header">
+      <div>
+        <div class="page-title">Kelola Kerjasama</div>
+        <div class="page-sub">Guidebook & link pendaftaran kerjasama IMMAPA</div>
+      </div>
+    </div>
+
+    <!-- INFO BANNER -->
+    <div class="info-banner">
+      <i class="ti ti-info-circle"></i>
+      <div class="info-banner-text">
+        <strong>Halaman ini bersifat singleton.</strong> Hanya ada satu data kerjasama yang tersimpan.
+        Isi link guidebook (PDF) dan link form pendaftaran kerjasama, lalu simpan. Kedua link ini akan ditampilkan di halaman publik IMMAPA.
+      </div>
+    </div>
+
+    <!-- METRICS -->
+    <div class="metrics">
+      <div class="metric-card">
+        <div class="metric-icon" style="background:var(--purple-bg)">
+          <i class="ti ti-file-type-pdf" style="color:var(--purple)"></i>
+        </div>
+        <div class="metric-val" id="m-guidebook">Belum diisi</div>
+        <div class="metric-label">Guidebook</div>
+        <div class="metric-trend" style="color:var(--purple)">File PDF panduan kerjasama</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon" style="background:var(--green-bg)">
+          <i class="ti ti-forms" style="color:var(--green)"></i>
+        </div>
+        <div class="metric-val" id="m-link">Belum diisi</div>
+        <div class="metric-label">Link Kerjasama</div>
+        <div class="metric-trend" style="color:var(--green)">Form pendaftaran kerjasama</div>
+      </div>
+    </div>
+
+    <!-- PREVIEW CARDS -->
+    <div class="preview-grid">
+
+      <!-- Guidebook Preview -->
+      <div class="preview-card">
+        <div class="preview-card-header">
+          <div class="platform-icon" style="background:var(--purple-bg)">
+            <i class="ti ti-file-type-pdf" style="color:var(--purple)"></i>
+          </div>
+          <div>
+            <div class="platform-name">Guidebook Kerjasama</div>
+            <div class="platform-sub">File PDF panduan</div>
+          </div>
+        </div>
+        <div class="preview-body">
+          <div id="guidebookPreview"></div>
+        </div>
+      </div>
+
+      <!-- Link Kerjasama Preview -->
+      <div class="preview-card">
+        <div class="preview-card-header">
+          <div class="platform-icon" style="background:var(--green-bg)">
+            <i class="ti ti-forms" style="color:var(--green)"></i>
+          </div>
+          <div>
+            <div class="platform-name">Link Kerjasama</div>
+            <div class="platform-sub">Form pendaftaran</div>
+          </div>
+        </div>
+        <div class="preview-body">
+          <div id="linkPreview"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="form-card">
+      <div class="form-card-header">
+        <div class="form-card-title">
+          <i class="ti ti-edit"></i>
+          Edit Informasi Kerjasama
+        </div>
+        <span class="save-status-badge" id="saveStatus">Belum disimpan</span>
+      </div>
+      <div class="form-card-body">
+
+        <div class="form-section-label">Guidebook — File PDF</div>
+        <div class="field">
+          <label>URL Guidebook (PDF)</label>
+          <div class="input-wrap">
+            <i class="ti ti-file-type-pdf input-icon" style="color:var(--purple)"></i>
+            <input id="guidebook"
+              placeholder="https://drive.google.com/file/d/.../view atau URL PDF lainnya"
+              oninput="markUnsaved(); renderGuidebookPreview(this.value)">
+          </div>
+          <div class="hint">
+            Masukkan URL langsung ke file PDF. Bisa dari Google Drive, Dropbox, atau hosting lainnya.
+            Pastikan link dapat diakses publik.
+          </div>
+        </div>
+
+        <div class="form-section-label">Link Form Kerjasama</div>
+        <div class="field">
+          <label>URL Form Pendaftaran</label>
+          <div class="input-wrap">
+            <i class="ti ti-heart-handshake input-icon" style="color:var(--green)"></i>
+            <input id="link_kerjasama"
+              placeholder="https://forms.google.com/... atau link form lainnya"
+              oninput="markUnsaved(); renderLinkPreview(this.value)">
+          </div>
+          <div class="hint">
+            Link ini akan diarahkan kepada pihak yang ingin mengajukan kerjasama dengan IMMAPA.
+          </div>
+        </div>
+
+        <button class="btn-save" onclick="saveData()">
+          <i class="ti ti-device-floppy"></i>
+          <span id="saveBtnLabel">Simpan Kerjasama</span>
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i class="ti ti-check" id="toastIcon"></i>
+  <span id="toastMsg">Berhasil!</span>
+</div>
+
+<script>
+  function konfirmasiLogout() { document.getElementById('logoutModal').style.display = 'flex'; }
+  function tutupModal() { document.getElementById('logoutModal').style.display = 'none'; }
+  document.getElementById('logoutModal').addEventListener('click', function(e) { if (e.target === this) tutupModal(); });
+</script>
+
+<script type="module" src="../assets/js/kerjasama.js"></script>
+</body>
+</html>

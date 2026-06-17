@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | IMMAPA</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent: #1E3A8A;
+      --accent-light: #EFF6FF;
+      --accent-mid: #3B82F6;
+      --surface: #fff;
+      --bg: #F0F4FF;
+      --border: rgba(0,0,0,0.08);
+      --text: #0F172A;
+      --muted: #64748B;
+      --green: #10b981;
+      --green-bg: #ECFDF5;
+      --red: #ef4444;
+      --red-bg: #FEF2F2;
+      --amber: #f59e0b;
+      --amber-bg: #FFFBEB;
+      --purple: #8B5CF6;
+      --purple-bg: #F5F3FF;
+    }
+
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .layout { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      width: 220px; background: #1A1953; padding: 20px 0;
+      display: flex; flex-direction: column; gap: 2px;
+      flex-shrink: 0; position: sticky; top: 0; height: 100vh;
+    }
+    .sidebar-logo { padding: 0 20px 16px; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 8px; }
+    .sidebar-logo span { font-size: 20px; font-weight: 700; color: #fff; letter-spacing: -0.5px; }
+    .sidebar-logo small { display: block; font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+    .nav-section { padding: 8px 20px 6px; font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 1px; }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 20px; color: rgba(255,255,255,0.55); font-size: 13px; font-weight: 500; text-decoration: none; transition: all 0.15s; }
+    .nav-item i { font-size: 18px; flex-shrink: 0; }
+    .nav-item:hover { background: rgba(255,255,255,0.07); color: #fff; }
+    .nav-item.active { background: rgba(59,130,246,0.2); color: #93C5FD; font-weight: 600; border-right: 3px solid #3B82F6; }
+
+    .main { flex: 1; padding: 28px; overflow: auto; }
+    .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .page-title { font-size: 22px; font-weight: 700; }
+    .page-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+    .live-badge { display: flex; align-items: center; gap: 6px; background: var(--green-bg); color: var(--green); font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 20px; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+    .stat-card { background: var(--surface); border-radius: 14px; padding: 18px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; transition: transform 0.15s; }
+    .stat-card:hover { transform: translateY(-2px); }
+    .stat-top { display: flex; align-items: center; justify-content: space-between; }
+    .stat-label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .stat-val { font-size: 32px; font-weight: 700; line-height: 1; }
+    .stat-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
+
+    .section-card { background: var(--surface); border-radius: 16px; border: 1px solid var(--border); margin-bottom: 20px; overflow: hidden; }
+    .section-header { padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .section-header-left { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+    .section-header-left i { color: var(--accent-mid); }
+    .section-body { padding: 20px; }
+
+    /* 6-column metrics grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .metric-item { background: var(--bg); border-radius: 12px; padding: 16px; text-align: center; }
+    .metric-item .val { font-size: 36px; font-weight: 700; line-height: 1; color: var(--accent); }
+    .metric-item .val.val-sm { font-size: 20px; }
+    .metric-item .lbl { font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 6px; }
+
+    /* ===== EDIT METRICS FORM ===== */
+    .metrics-form {
+      margin-top: 16px;
+      padding: 16px;
+      background: var(--bg);
+      border-radius: 12px;
+      border: 1px dashed var(--accent-mid);
+      display: none;
+    }
+
+    .metrics-form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .mf-field label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .mf-field input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border 0.15s;
+    }
+
+    .mf-field input:focus { border-color: var(--accent-mid); }
+
+    .mf-actions { display: flex; gap: 8px; }
+
+    .btn-save-metrics {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 24px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.15s;
+    }
+
+    .btn-save-metrics:hover { opacity: 0.85; }
+    .btn-save-metrics:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-edit-metrics {
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid var(--accent-mid);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .btn-edit-metrics:hover { background: var(--accent); color: #fff; }
+
+    /* Oprec */
+    .oprec-card { background: var(--surface); border-radius: 16px; border: 1px solid var(--border); padding: 20px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .oprec-left { display: flex; align-items: center; gap: 14px; }
+    .oprec-icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+    .oprec-title { font-size: 15px; font-weight: 700; }
+    .oprec-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .oprec-status { font-size: 14px; font-weight: 700; padding: 8px 20px; border-radius: 20px; }
+    .oprec-status.open { background: var(--green-bg); color: var(--green); }
+    .oprec-status.closed { background: var(--red-bg); color: var(--red); }
+
+    /* Quick links */
+    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .quick-link { background: var(--surface); border-radius: 14px; border: 1px solid var(--border); padding: 16px; text-decoration: none; color: var(--text); display: flex; flex-direction: column; align-items: center; gap: 10px; transition: all 0.15s; text-align: center; }
+    .quick-link:hover { border-color: var(--accent-mid); color: var(--accent); transform: translateY(-2px); }
+    .quick-link i { font-size: 24px; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+    .quick-link span { font-size: 12px; font-weight: 600; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px;
+      background: #1a1a2e; color: #fff;
+      padding: 12px 20px; border-radius: 12px;
+      font-size: 13px; font-weight: 500;
+      display: flex; align-items: center; gap: 8px;
+      transform: translateY(80px); opacity: 0;
+      transition: all 0.3s; z-index: 999;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.success i { color: var(--green); }
+    .toast.error i { color: var(--red); }
+  </style>
+</head>
+
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <span>IMMAPA</span>
+      <small>Admin Panel</small>
+    </div>
+
+    <div class="nav-section">Menu</div>
+    <a href="dashboard.html" class="nav-item active"><i class="ti ti-layout-dashboard"></i>Dashboard</a>
+    <a href="proker.html" class="nav-item"><i class="ti ti-calendar-event"></i>Proker</a>
+    <a href="cerita.html" class="nav-item"><i class="ti ti-book"></i>Cerita</a>
+    <a href="gallery.html" class="nav-item"><i class="ti ti-photo"></i>Galeri</a>
+    <a href="oprec.html" class="nav-item"><i class="ti ti-users"></i>Oprec</a>
+    <a href="struktur.html" class="nav-item"><i class="ti ti-sitemap"></i>Struktural</a>
+    <a href="prestasi.html" class="nav-item"><i class="ti ti-trophy"></i>Prestasi</a>
+
+    <div class="nav-section">Konten</div>
+    <a href="media.html" class="nav-item"><i class="ti ti-player-play"></i>Media</a>
+    <a href="katalog.html" class="nav-item"><i class="ti ti-shopping-bag"></i>Katalog</a>
+    <a href="faq.html" class="nav-item"><i class="ti ti-help-circle"></i>FAQ</a>
+    <a href="kerjasama.html" class="nav-item"><i class="ti ti-heart-handshake"></i>Kerjasama</a>
+    <a href="contact.html" class="nav-item"><i class="ti ti-mail"></i>Contact</a>
+
+    <div style="flex:1"></div>
+    <div style="padding: 0 16px 20px;">
+      <button onclick="konfirmasiLogout()" style="width:100%;display:flex;align-items:center;justify-content:center;margin-top:15px;gap:8px;padding:10px 16px;background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:10px;font-size:13px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:all 0.15s;"
+        onmouseover="this.style.background='rgba(255,255,255,0.18)';this.style.borderColor='rgba(255,255,255,0.4)'"
+        onmouseout="this.style.background='rgba(255,255,255,0.1)';this.style.borderColor='rgba(255,255,255,0.2)'">
+        <i class="ti ti-logout" style="font-size:17px"></i> Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL LOGOUT -->
+  <div id="logoutModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:1000;align-items:center;justify-content:center;">
+    <div style="background:#fff;border-radius:16px;padding:28px;width:320px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.2);">
+      <div style="width:52px;height:52px;background:#FEF2F2;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+        <i class="ti ti-logout" style="font-size:24px;color:#ef4444"></i>
+      </div>
+      <div style="font-size:16px;font-weight:700;margin-bottom:8px">Yakin ingin logout?</div>
+      <div style="font-size:13px;color:#64748B;margin-bottom:24px">Kamu akan keluar dari Admin Panel IMMAPA.</div>
+      <div style="display:flex;gap:10px;">
+        <button onclick="tutupModal()" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.1);background:transparent;color:#64748B;font-size:13px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">Batal</button>
+        <a href="login.html" style="flex:1;padding:10px;border-radius:10px;background:#ef4444;color:#fff;font-size:13px;font-weight:600;text-decoration:none;display:flex;align-items:center;justify-content:center;">Ya, Logout</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <div class="page-header">
+      <div>
+        <div class="page-title">Dashboard</div>
+        <div class="page-sub">Selamat datang di panel admin IMMAPA</div>
+      </div>
+      <div class="live-badge">
+        <div class="live-dot"></div>
+        Realtime Firestore
+      </div>
+    </div>
+
+    <!-- STAT CARDS ROW 1 -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-label">Proker</div>
+          <div class="stat-icon" style="background:#DBEAFE"><i class="ti ti-calendar-event" style="color:#1E3A8A"></i></div>
+        </div>
+        <div class="stat-val" id="totalProker">—</div>
+        <div class="stat-sub">Program kerja</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-label">Cerita</div>
+          <div class="stat-icon" style="background:var(--purple-bg)"><i class="ti ti-message-circle" style="color:var(--purple)"></i></div>
+        </div>
+        <div class="stat-val" id="totalCerita">—</div>
+        <div class="stat-sub">Ulasan anggota</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-label">Galeri</div>
+          <div class="stat-icon" style="background:var(--amber-bg)"><i class="ti ti-photo" style="color:var(--amber)"></i></div>
+        </div>
+        <div class="stat-val" id="totalGaleri">—</div>
+        <div class="stat-sub">Foto kegiatan</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-label">Katalog</div>
+          <div class="stat-icon" style="background:var(--green-bg)"><i class="ti ti-shopping-bag" style="color:var(--green)"></i></div>
+        </div>
+        <div class="stat-val" id="totalKatalog">—</div>
+        <div class="stat-sub">Produk tersedia</div>
+      </div>
+    </div>
+
+    <!-- STAT CARDS ROW 2 -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-label">Bidang</div>
+          <div class="stat-icon" style="background:#FEE2E2"><i class="ti ti-sitemap" style="color:#DC2626"></i></div>
+        </div>
+        <div class="stat-val" id="totalBidang">—</div>
+        <div class="stat-sub">Divisi aktif</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-label">Prestasi</div>
+          <div class="stat-icon" style="background:var(--amber-bg)"><i class="ti ti-trophy" style="color:var(--amber)"></i></div>
+        </div>
+        <div class="stat-val" id="totalPrestasi">—</div>
+        <div class="stat-sub">Penghargaan</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-label">FAQ</div>
+          <div class="stat-icon" style="background:var(--purple-bg)"><i class="ti ti-help-circle" style="color:var(--purple)"></i></div>
+        </div>
+        <div class="stat-val" id="totalFaq">—</div>
+        <div class="stat-sub">Pertanyaan umum</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-label">Proker Aktif</div>
+          <div class="stat-icon" style="background:var(--green-bg)"><i class="ti ti-circle-check" style="color:var(--green)"></i></div>
+        </div>
+        <div class="stat-val" id="totalProkerAktif">—</div>
+        <div class="stat-sub">Sedang berjalan</div>
+      </div>
+    </div>
+
+    <!-- OPREC STATUS -->
+    <div class="oprec-card">
+      <div class="oprec-left">
+        <div class="oprec-icon" id="oprecIcon" style="background:var(--green-bg)">
+          <i class="ti ti-door-enter" style="color:var(--green)"></i>
+        </div>
+        <div>
+          <div class="oprec-title">Status Open Recruitment</div>
+          <div class="oprec-sub" id="oprecSub">Memuat data...</div>
+        </div>
+      </div>
+      <div class="oprec-status closed" id="statusOprec">Memuat...</div>
+    </div>
+
+    <!-- METRICS IMMAPA -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <i class="ti ti-chart-bar"></i>
+          Metrics IMMAPA
+        </div>
+        <button class="btn-edit-metrics" id="editMetricsBtn" onclick="toggleMetricsForm()">
+          ✏️ Edit
+        </button>
+      </div>
+      <div class="section-body">
+
+        <!-- Tampilan nilai — 6 kotak (2 baris x 3 kolom) -->
+        <div class="metrics-grid">
+          <div class="metric-item">
+            <div class="val" id="jmlAnggota">—</div>
+            <div class="lbl">Total Anggota</div>
+          </div>
+          <div class="metric-item">
+            <div class="val" id="jmlTahun">—</div>
+            <div class="lbl">Tahun Berdiri</div>
+          </div>
+          <div class="metric-item">
+            <div class="val" id="jmlProkerAktif">—</div>
+            <div class="lbl">Proker Aktif</div>
+          </div>
+          <div class="metric-item">
+            <div class="val val-sm" id="jmlTahunKepengurusan">—</div>
+            <div class="lbl">Tahun Kepengurusan</div>
+          </div>
+          <div class="metric-item">
+            <div class="val" id="jmlAlumni">—</div>
+            <div class="lbl">Total Alumni</div>
+          </div>
+          <div class="metric-item">
+            <div class="val val-sm" id="lokasiUkm">—</div>
+            <div class="lbl">Lokasi UKM</div>
+          </div>
+        </div>
+
+        <!-- Form Edit (tersembunyi by default) -->
+        <div class="metrics-form" id="metricsForm">
+          <div style="font-size:13px;font-weight:600;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:6px;">
+            <i class="ti ti-edit" style="font-size:15px"></i>
+            Edit Nilai Metrics
+          </div>
+          <div class="metrics-form-grid">
+            <div class="mf-field">
+              <label>Total Anggota</label>
+              <input type="number" id="inp-anggota" placeholder="120" min="0">
+            </div>
+            <div class="mf-field">
+              <label>Tahun Berdiri</label>
+              <input type="number" id="inp-tahun" placeholder="2017" min="1900" max="2100">
+            </div>
+            <div class="mf-field">
+              <label>Proker Aktif</label>
+              <input type="number" id="inp-proker-aktif" placeholder="8" min="0">
+            </div>
+            <div class="mf-field">
+              <label>Tahun Kepengurusan</label>
+              <input type="text" id="inp-tahun-kepengurusan" placeholder="2025/2026">
+            </div>
+            <div class="mf-field">
+              <label>Total Alumni</label>
+              <input type="number" id="inp-alumni" placeholder="600" min="0">
+            </div>
+            <div class="mf-field">
+              <label>Lokasi UKM</label>
+              <input type="text" id="inp-lokasi-ukm" placeholder="Telkom University">
+            </div>
+          </div>
+          <div class="mf-actions">
+            <button class="btn-save-metrics" id="saveMetricsBtn" onclick="saveMetrics()">Simpan</button>
+            <button onclick="toggleMetricsForm()" style="background:transparent;border:1px solid var(--border);padding:9px 16px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted);font-family:inherit;">Batal</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <i class="ti ti-bolt"></i>
+          Akses Cepat
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="quick-grid">
+          <a href="proker.html" class="quick-link">
+            <i class="ti ti-calendar-event" style="background:#DBEAFE;color:#1E3A8A"></i>
+            <span>Proker</span>
+          </a>
+          <a href="cerita.html" class="quick-link">
+            <i class="ti ti-book" style="background:var(--purple-bg);color:var(--purple)"></i>
+            <span>Cerita</span>
+          </a>
+          <a href="gallery.html" class="quick-link">
+            <i class="ti ti-photo" style="background:var(--amber-bg);color:var(--amber)"></i>
+            <span>Galeri</span>
+          </a>
+          <a href="oprec.html" class="quick-link">
+            <i class="ti ti-users" style="background:var(--green-bg);color:var(--green)"></i>
+            <span>Oprec</span>
+          </a>
+          <a href="struktur.html" class="quick-link">
+            <i class="ti ti-sitemap" style="background:#FEE2E2;color:#DC2626"></i>
+            <span>Struktural</span>
+          </a>
+          <a href="media.html" class="quick-link">
+            <i class="ti ti-player-play" style="background:var(--purple-bg);color:var(--purple)"></i>
+            <span>Media</span>
+          </a>
+          <a href="katalog.html" class="quick-link">
+            <i class="ti ti-shopping-bag" style="background:var(--green-bg);color:var(--green)"></i>
+            <span>Katalog</span>
+          </a>
+          <a href="contact.html" class="quick-link">
+            <i class="ti ti-mail" style="background:#DBEAFE;color:#1E3A8A"></i>
+            <span>Contact</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i class="ti ti-check" id="toastIcon"></i>
+  <span id="toastMsg">Berhasil!</span>
+</div>
+
+<script>
+  function konfirmasiLogout() { document.getElementById('logoutModal').style.display = 'flex'; }
+  function tutupModal() { document.getElementById('logoutModal').style.display = 'none'; }
+  document.getElementById('logoutModal').addEventListener('click', function(e) { if (e.target === this) tutupModal(); });
+</script>
+
+<script type="module" src="../assets/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Proker | IMMAPA</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent: #1E3A8A;
+      --accent-light: #EFF6FF;
+      --accent-mid: #3B82F6;
+      --surface: #fff;
+      --bg: #F0F4FF;
+      --border: rgba(0,0,0,0.08);
+      --text: #0F172A;
+      --muted: #64748B;
+      --green: #10b981;
+      --green-bg: #ECFDF5;
+      --red: #ef4444;
+      --red-bg: #FEF2F2;
+      --amber: #f59e0b;
+      --amber-bg: #FFFBEB;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ===== LAYOUT ===== */
+    .layout { display: flex; min-height: 100vh; }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar {
+      width: 220px;
+      background: #1A1953;
+      padding: 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .sidebar-logo {
+      padding: 0 20px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 8px;
+    }
+
+    .sidebar-logo span {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+
+    .sidebar-logo small {
+      display: block;
+      font-size: 11px;
+      color: rgba(255,255,255,0.6);
+      margin-top: 2px;
+    }
+
+    .nav-section {
+      padding: 8px 20px 6px;
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      color: rgba(255,255,255,0.7);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .nav-item i { font-size: 18px; flex-shrink: 0; }
+
+    .nav-item:hover { background: rgba(255,255,255,0.07); color: #fff; }
+
+    .nav-item.active {
+      background: rgba(59,130,246,0.2);
+      color: #93C5FD;
+      font-weight: 600;
+      border-right: 3px solid #3B82F6;
+    }
+
+    /* ===== MAIN ===== */
+    .main { flex: 1; padding: 28px; overflow: auto; }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .page-title { font-size: 22px; font-weight: 700; }
+    .page-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+    .btn-add {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.15s;
+      font-family: inherit;
+    }
+
+    .btn-add:hover { opacity: 0.85; }
+
+    /* ===== METRICS ===== */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .metric-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .metric-icon i { font-size: 20px; }
+    .metric-val { font-size: 28px; font-weight: 700; line-height: 1; }
+    .metric-label { font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 4px; }
+    .metric-trend { font-size: 11px; font-weight: 600; margin-top: 6px; }
+
+    /* ===== FORM CARD ===== */
+    .form-card {
+      background: var(--surface);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      display: none;
+    }
+
+    .form-card.show { display: block; }
+
+    .form-card-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .form-card-title {
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-card-title i { color: var(--accent); }
+
+    .form-card-body { padding: 20px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-full { grid-column: 1 / -1; }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      font-family: inherit;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: border 0.15s;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus { border-color: var(--accent-mid); }
+
+    .field textarea { resize: vertical; min-height: 80px; }
+
+    .form-actions { display: flex; gap: 10px; margin-top: 18px; }
+
+    .btn-save {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.15s;
+    }
+
+    .btn-save:hover { opacity: 0.85; }
+
+    .btn-cancel {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .btn-cancel:hover { border-color: var(--muted); }
+
+    /* ===== TABLE CARD ===== */
+    .table-card {
+      background: var(--surface);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .table-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .table-title {
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .table-title i { color: var(--accent); }
+
+    .filter-tabs { display: flex; gap: 4px; }
+
+    .filter-tab {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .filter-tab.active { background: var(--accent-light); color: var(--accent); }
+
+    .tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+
+    .tbl th {
+      padding: 10px 16px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tbl td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .tbl tr:last-child td { border-bottom: none; }
+    .tbl tr:hover td { background: #FAFAFA; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .badge.aktif { background: var(--green-bg); color: var(--green); }
+    .badge.nonaktif { background: var(--red-bg); color: var(--red); }
+    .badge.kat { background: var(--accent-light); color: var(--accent); }
+    .badge.amber { background: var(--amber-bg); color: var(--amber); }
+
+    .toggle-btn {
+      width: 40px;
+      height: 22px;
+      border-radius: 11px;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .toggle-btn.on { background: var(--green); }
+    .toggle-btn.off { background: #D1D5DB; }
+
+    .toggle-btn::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      transition: left 0.2s;
+    }
+
+    .toggle-btn.on::after { left: 21px; }
+    .toggle-btn.off::after { left: 3px; }
+
+    .action-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: all 0.15s;
+      color: var(--muted);
+    }
+
+    .action-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+    .action-btn.del:hover { border-color: var(--red); color: var(--red); background: var(--red-bg); }
+
+    .foto-thumb {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .judul-cell { font-weight: 600; font-size: 13px; }
+    .sub-cell { color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px;
+      color: var(--muted);
+    }
+
+    .empty-state i { font-size: 36px; display: block; margin-bottom: 10px; }
+
+    .edit-badge {
+      background: var(--amber-bg);
+      color: var(--amber);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      display: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1a1a2e;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 999;
+    }
+
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.success i { color: var(--green); }
+    .toast.error i { color: var(--red); }
+  </style>
+</head>
+
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <span>IMMAPA</span>
+      <small>Admin Panel</small>
+    </div>
+
+    <div class="nav-section">Menu</div>
+    <a href="dashboard.html" class="nav-item"><i class="ti ti-layout-dashboard"></i>Dashboard</a>
+    <a href="proker.html" class="nav-item active"><i class="ti ti-calendar-event"></i>Proker</a>
+    <a href="cerita.html" class="nav-item"><i class="ti ti-book"></i>Cerita</a>
+    <a href="gallery.html" class="nav-item"><i class="ti ti-photo"></i>Galeri</a>
+    <a href="oprec.html" class="nav-item"><i class="ti ti-users"></i>Oprec</a>
+    <a href="struktur.html" class="nav-item"><i class="ti ti-sitemap"></i>Struktural</a>
+    <a href="prestasi.html" class="nav-item"><i class="ti ti-trophy"></i>Prestasi</a>
+
+    <div class="nav-section">Konten</div>
+    <a href="media.html" class="nav-item"><i class="ti ti-player-play"></i>Media</a>
+    <a href="katalog.html" class="nav-item"><i class="ti ti-shopping-bag"></i>Katalog</a>
+    <a href="faq.html" class="nav-item"><i class="ti ti-help-circle"></i>FAQ</a>
+    <a href="kerjasama.html" class="nav-item"><i class="ti ti-heart-handshake"></i>Kerjasama</a>
+    <a href="contact.html" class="nav-item"><i class="ti ti-mail"></i>Contact</a>
+
+    <div style="flex:1"></div>
+    <div style="padding: 0 16px 20px;">
+      <button onclick="konfirmasiLogout()" style="
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 15px;
+        gap: 8px;
+        padding: 10px 16px;
+        background: rgba(255,255,255,0.1);
+        color: #fff;
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        cursor: pointer;
+        transition: all 0.15s;
+      "
+      onmouseover="this.style.background='rgba(255,255,255,0.18)';this.style.borderColor='rgba(255,255,255,0.4)'"
+      onmouseout="this.style.background='rgba(255,255,255,0.1)';this.style.borderColor='rgba(255,255,255,0.2)'">
+        <i class="ti ti-logout" style="font-size:17px"></i>
+        Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL LOGOUT -->
+  <div id="logoutModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:1000;align-items:center;justify-content:center;">
+    <div style="background:#fff;border-radius:16px;padding:28px;width:320px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.2);">
+      <div style="width:52px;height:52px;background:#FEF2F2;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+        <i class="ti ti-logout" style="font-size:24px;color:#ef4444"></i>
+      </div>
+      <div style="font-size:16px;font-weight:700;margin-bottom:8px">Yakin ingin logout?</div>
+      <div style="font-size:13px;color:#64748B;margin-bottom:24px">Kamu akan keluar dari Admin Panel IMMAPA.</div>
+      <div style="display:flex;gap:10px;">
+        <button onclick="tutupModal()" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.1);background:transparent;color:#64748B;font-size:13px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">Batal</button>
+        <a href="login.html" style="flex:1;padding:10px;border-radius:10px;background:#ef4444;color:#fff;font-size:13px;font-weight:600;text-decoration:none;display:flex;align-items:center;justify-content:center;">Ya, Logout</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <!-- HEADER -->
+    <div class="page-header">
+      <div>
+        <div class="page-title">Kelola Proker</div>
+        <div class="page-sub">Program kerja IMMAPA</div>
+      </div>
+      <button class="btn-add" onclick="toggleForm()">
+        <i class="ti ti-plus"></i>
+        <span id="btnAddLabel">Tambah Proker</span>
+      </button>
+    </div>
+
+    <!-- METRICS -->
+    <div class="metrics">
+      <div class="metric-card">
+        <div class="metric-icon" style="background:#DBEAFE">
+          <i class="ti ti-list" style="color:#1E3A8A"></i>
+        </div>
+        <div class="metric-val" id="m-total">0</div>
+        <div class="metric-label">Total Proker</div>
+        <div class="metric-trend" style="color:var(--accent)">Semua program</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon" style="background:var(--green-bg)">
+          <i class="ti ti-circle-check" style="color:var(--green)"></i>
+        </div>
+        <div class="metric-val" id="m-aktif">0</div>
+        <div class="metric-label">Proker Aktif</div>
+        <div class="metric-trend" style="color:var(--green)">Sedang berjalan</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon" style="background:var(--red-bg)">
+          <i class="ti ti-circle-x" style="color:var(--red)"></i>
+        </div>
+        <div class="metric-val" id="m-nonaktif">0</div>
+        <div class="metric-label">Non-aktif</div>
+        <div class="metric-trend" style="color:var(--red)">Tidak aktif</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon" style="background:var(--amber-bg)">
+          <i class="ti ti-tag" style="color:var(--amber)"></i>
+        </div>
+        <div class="metric-val" id="m-kategori">0</div>
+        <div class="metric-label">Kategori</div>
+        <div class="metric-trend" style="color:var(--amber)">Jenis proker</div>
+      </div>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="form-card" id="formCard">
+      <div class="form-card-header">
+        <div class="form-card-title">
+          <i class="ti ti-edit"></i>
+          <span id="formTitle">Tambah Proker Baru</span>
+        </div>
+        <span class="edit-badge" id="editBadge">Mode Edit</span>
+      </div>
+      <div class="form-card-body">
+        <div class="form-grid">
+          <div class="field form-full">
+            <label>Judul Proker</label>
+            <input id="judul" placeholder="Contoh: Seminar AI 2026">
+          </div>
+          <div class="field">
+            <label>Tanggal</label>
+            <input id="tanggal" type="date">
+          </div>
+          <div class="field">
+            <label>Waktu</label>
+            <input id="waktu" type="time">
+          </div>
+          <div class="field">
+            <label>Kategori</label>
+            <input id="kategori" placeholder="seminar / webinar / lomba ...">
+          </div>
+          <!-- <div class="field">
+            <label>URL Foto</label>
+            <input id="foto" placeholder="https://...">
+          </div> -->
+          <div class="field">
+            <label>Foto Proker</label>
+            <input type="file" id="fotoFile" accept="image/*" onchange="previewUpload(this)">
+            <div id="fotoPreviewAdmin" style="margin-top:8px;width:100px;height:80px;border-radius:8px;overflow:hidden;display:none">
+              <img id="fotoPreviewImg" style="width:100%;height:100%;object-fit:cover">
+            </div>
+            <input type="hidden" id="foto">
+          </div>
+          <div class="field form-full">
+            <label>Deskripsi</label>
+            <textarea id="deskripsi" placeholder="Jelaskan kegiatan ini..."></textarea>
+          </div>
+          <div class="field">
+            <label>Status</label>
+            <select id="isAktif">
+              <option value="true">Aktif</option>
+              <option value="false">Non-aktif</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-save" onclick="saveData()">
+            <span id="saveBtnLabel">Simpan Proker</span>
+          </button>
+          <button class="btn-cancel" onclick="cancelEdit()">Batal</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLE CARD -->
+    <div class="table-card">
+      <div class="table-header">
+        <div class="table-title">
+          <i class="ti ti-table"></i>
+          Daftar Proker
+        </div>
+        <div class="filter-tabs">
+          <button class="filter-tab active" onclick="filterData('semua', this)">Semua</button>
+          <button class="filter-tab" onclick="filterData('aktif', this)">Aktif</button>
+          <button class="filter-tab" onclick="filterData('nonaktif', this)">Non-aktif</button>
+        </div>
+      </div>
+
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width:48px">No</th>
+            <th>Foto</th>
+            <th>Judul</th>
+            <th>Tanggal & Waktu</th>
+            <th>Kategori</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tableData"></tbody>
+      </table>
+
+      <div class="empty-state" id="emptyState" style="display:none">
+        <i class="ti ti-inbox"></i>
+        Belum ada data proker
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i class="ti ti-check" id="toastIcon"></i>
+  <span id="toastMsg">Berhasil!</span>
+</div>
+
+<script>
+  function konfirmasiLogout() { document.getElementById('logoutModal').style.display = 'flex'; }
+  function tutupModal() { document.getElementById('logoutModal').style.display = 'none'; }
+  document.getElementById('logoutModal').addEventListener('click', function(e) { if (e.target === this) tutupModal(); });
+</script>
+
+<script type="module" src="../assets/js/proker.js"></script>
+</body>
+</html>

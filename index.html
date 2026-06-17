@@ -1,0 +1,3075 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark" id="htmlRoot">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMMAPA – Ikatan Mahasiswa Maluku, Papua & NTT</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --gold: #F5A623;
+      --blur: blur(16px);
+      --bg: #0c0c0e;
+      --navbar-bg: rgba(12, 12, 14, 0.85);
+      --navbar-border: rgba(255, 255, 255, 0.08);
+      --nav-link: rgba(255, 255, 255, 0.70);
+      --overlay1: rgba(10, 10, 12, 0.80);
+      --overlay2: rgba(10, 10, 12, 0.40);
+      --card-bg: rgba(20, 20, 28, 0.88);
+      --card-border: rgba(255, 255, 255, 0.18);
+      --card-label: rgba(255, 255, 255, 0.52);
+      --card-val: #ffffff;
+      --stats-bg: #0c0c0e;
+      --stats-border: rgba(255, 255, 255, 0.07);
+      --stats-num: #ffffff;
+      --stats-label: rgba(255, 255, 255, 0.55);
+      --divider: rgba(255, 255, 255, 0.10);
+      --ticker-bg: #F5A623;
+      --ticker-text: #000000;
+      --scroll-c: rgba(255, 255, 255, 0.40);
+      --scroll-line: rgba(255, 255, 255, 0.25);
+    }
+
+    [data-theme="light"] {
+      --bg: #ffffff;
+      --navbar-bg: rgba(255, 255, 255, 0.95);
+      --navbar-border: rgba(0, 0, 0, 0.08);
+      --nav-link: rgba(20, 20, 20, 0.65);
+      --overlay1: rgba(10, 10, 12, 0.72);
+      --overlay2: rgba(10, 10, 12, 0.35);
+      --card-bg: rgba(15, 15, 22, 0.84);
+      --card-border: rgba(255, 255, 255, 0.20);
+      --card-label: rgba(255, 255, 255, 0.52);
+      --card-val: #ffffff;
+      --stats-bg: #ffffff;
+      --stats-border: rgba(0, 0, 0, 0.07);
+      --stats-num: #111111;
+      --stats-label: rgba(0, 0, 0, 0.50);
+      --divider: rgba(0, 0, 0, 0.10);
+      --ticker-bg: #F5A623;
+      --ticker-text: #000000;
+      --scroll-c: rgba(255, 255, 255, 0.55);
+      --scroll-line: rgba(255, 255, 255, 0.30);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: #fff;
+      overflow-x: hidden;
+      transition: background .3s;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 52px;
+      background: var(--navbar-bg);
+      backdrop-filter: var(--blur);
+      border-bottom: 1px solid var(--navbar-border);
+      transition: background .3s, border-color .3s, padding .25s;
+      animation: fadeDown .55s ease both;
+    }
+
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-logo-img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-name {
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: .06em;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--nav-link);
+      position: relative;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--navbar-border);
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color .2s, transform .25s;
+      position: relative;
+      color: #fff;
+    }
+
+    [data-theme="light"] .theme-btn {
+      color: #111;
+      border-color: rgba(0, 0, 0, 0.15);
+    }
+
+    .theme-btn:hover {
+      border-color: var(--gold);
+      transform: rotate(20deg);
+    }
+
+    .t-icon {
+      position: absolute;
+      transition: opacity .25s, transform .25s;
+      display: flex;
+    }
+
+    [data-theme="dark"] .t-sun {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    [data-theme="dark"] .t-moon {
+      opacity: 0;
+      transform: scale(.3);
+    }
+
+    [data-theme="light"] .t-sun {
+      opacity: 0;
+      transform: scale(.3);
+    }
+
+    [data-theme="light"] .t-moon {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .btn-join {
+      background: var(--gold);
+      color: #000;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 9px 22px;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .btn-join:hover {
+      transform: scale(1.04);
+      box-shadow: 0 6px 20px rgba(245, 166, 35, .4);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      padding: 90px 52px 60px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, var(--overlay1) 42%, var(--overlay2) 100%),
+        url('assets/img/bg-immapa.jpeg') center/cover no-repeat;
+      background-attachment: fixed;
+      animation: kenBurns 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes kenBurns {
+      from {
+        transform: scale(1);
+      }
+
+      to {
+        transform: scale(1.06);
+      }
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(70px);
+    }
+
+    .orb-1 {
+      width: 360px;
+      height: 360px;
+      top: -60px;
+      left: -60px;
+      background: radial-gradient(circle, rgba(245, 166, 35, .22), transparent 68%);
+      animation: orbf 10s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 240px;
+      height: 240px;
+      bottom: 80px;
+      right: 340px;
+      background: radial-gradient(circle, rgba(245, 166, 35, .13), transparent 68%);
+      animation: orbf 13s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes orbf {
+      from {
+        transform: translate(0, 0);
+      }
+
+      to {
+        transform: translate(24px, 32px);
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 520px;
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 4.8vw, 64px);
+      font-weight: 800;
+      line-height: 1.08;
+      margin-bottom: 10px;
+    }
+
+    .hero-title .line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-title .line span {
+      display: block;
+      opacity: 0;
+      transform: translateY(105%);
+      animation: slideUp .65s ease both;
+    }
+
+    .hero-title .line:nth-child(1) span {
+      animation-delay: .35s;
+      color: #ffffff;
+    }
+
+    .hero-title .line:nth-child(2) span {
+      animation-delay: .50s;
+      color: var(--gold);
+    }
+
+    .hero-title .line:nth-child(3) span {
+      animation-delay: .65s;
+      color: var(--gold);
+    }
+
+    .hero-tagline {
+      font-size: 13px;
+      font-style: italic;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.55);
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: fadeUp .5s .80s ease both;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 440px;
+      margin-bottom: 30px;
+      opacity: 0;
+      animation: fadeUp .5s .95s ease both;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp .5s 1.1s ease both;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #000;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 28px;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(245, 166, 35, .45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 28px;
+      border-radius: 100px;
+      border: 2px solid rgba(255, 255, 255, 0.40);
+      cursor: pointer;
+      transition: border-color .2s, transform .2s;
+    }
+
+    .btn-outline:hover {
+      border-color: #fff;
+      transform: translateY(-2px);
+    }
+
+    @keyframes slideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .cards-area {
+      position: absolute;
+      left: 52%;
+      right: 24px;
+      top: 72px;
+      bottom: 36px;
+      z-index: 3;
+      opacity: 0;
+      animation: fadeUp .7s 1.2s ease both;
+    }
+
+    .fc {
+      position: absolute;
+      background: var(--card-bg);
+      backdrop-filter: var(--blur);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      transition: box-shadow .3s, transform .3s;
+      white-space: nowrap;
+    }
+
+    .fc:hover {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .55);
+      transform: translateY(-2px);
+    }
+
+    .fc-cendrawaku {
+      top: 14%;
+      right: 0;
+      animation: flt1 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes flt1 {
+      from {
+        transform: translateY(0);
+      }
+
+      to {
+        transform: translateY(-8px);
+      }
+    }
+
+    .fc-photo {
+      top: 26%;
+      right: 0;
+      padding: 0;
+      overflow: hidden;
+      border-radius: 18px;
+      width: 200px;
+      animation: flt2 7s 0.8s ease-in-out infinite alternate;
+    }
+
+    .fc-photo img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    @keyframes flt2 {
+      from {
+        transform: translateY(0);
+      }
+
+      to {
+        transform: translateY(-10px);
+      }
+    }
+
+    .fc-undangan {
+      top: 46%;
+      right: 210px;
+      animation: flt3 5.5s 0.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes flt3 {
+      from {
+        transform: translateY(0);
+      }
+
+      to {
+        transform: translateY(-7px);
+      }
+    }
+
+    .fc-sponsor {
+      bottom: 14%;
+      right: 0;
+      animation: flt4 8s 1.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes flt4 {
+      from {
+        transform: translateY(0);
+      }
+
+      to {
+        transform: translateY(-9px);
+      }
+    }
+
+    .ci {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .ci.y {
+      background: rgba(245, 166, 35, .22);
+    }
+
+    .ci.b {
+      background: rgba(100, 180, 255, .22);
+    }
+
+    .ci.g {
+      background: rgba(100, 220, 150, .22);
+    }
+
+    .cl {
+      font-size: 10px;
+      color: var(--card-label);
+      letter-spacing: .04em;
+      line-height: 1.3;
+    }
+
+    .cv {
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--card-val);
+    }
+
+    /* ── SCROLL HINT ── */
+    .scroll-hint {
+      position: absolute;
+      bottom: 44px;
+      left: 52px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 11px;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      color: var(--scroll-c);
+      opacity: 0;
+      animation: fadeUp .5s 1.8s ease both;
+    }
+
+    .scroll-line {
+      width: 34px;
+      height: 1px;
+      background: var(--scroll-line);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-line::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      left: -100%;
+      background: var(--gold);
+      animation: lscan 2.6s ease-in-out infinite;
+    }
+
+    @keyframes lscan {
+      0% {
+        left: -100%;
+      }
+
+      100% {
+        left: 100%;
+      }
+    }
+
+    /* ── TICKER ── */
+    .ticker-wrap {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: var(--ticker-bg);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 8px 0;
+      z-index: 5;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      animation: ticker 50s linear infinite;
+    }
+
+    .ticker-item {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ticker-text);
+      padding: 0 28px;
+    }
+
+    .ticker-item::after {
+      content: "·";
+      margin-left: 28px;
+      opacity: .4;
+    }
+
+    @keyframes ticker {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ── STATS ── */
+    .stats-bar {
+      background: var(--stats-bg);
+      border-top: 1px solid var(--stats-border);
+      padding: 44px 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .3s, border-color .3s;
+    }
+
+    .stat-item {
+      flex: 1;
+      text-align: center;
+      opacity: 0;
+      animation: fadeUp .5s ease both;
+    }
+
+    .stat-item:nth-child(1) {
+      animation-delay: 1.35s;
+    }
+
+    .stat-item:nth-child(3) {
+      animation-delay: 1.50s;
+    }
+
+    .stat-item:nth-child(5) {
+      animation-delay: 1.65s;
+    }
+
+    .stat-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .stat-num {
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--stats-num);
+    }
+
+    .stat-unit {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--stats-num);
+    }
+
+    .stat-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--stats-label);
+      margin-top: 8px;
+    }
+
+    .stat-div {
+      width: 1px;
+      height: 72px;
+      background: var(--divider);
+      flex-shrink: 0;
+      margin: 0 16px;
+      transition: background .3s;
+    }
+
+    /* ══════════════════════════
+       ABOUT SECTION
+    ══════════════════════════ */
+    .about-section {
+      background: var(--bg);
+      padding: 96px 52px;
+      transition: background .3s;
+    }
+
+    .about-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .6s, transform .6s;
+    }
+
+    .about-label.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .about-title {
+      font-size: clamp(28px, 3.2vw, 44px);
+      font-weight: 800;
+      line-height: 1.12;
+      color: var(--stats-num);
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .6s .1s, transform .6s .1s;
+    }
+
+    .about-title.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .about-desc {
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: var(--stats-label);
+      margin-bottom: 28px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .6s .18s, transform .6s .18s;
+    }
+
+    .about-desc.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 32px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .6s .26s, transform .6s .26s;
+    }
+
+    .about-tags.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 100px;
+      border: 1.5px solid rgba(245, 166, 35, .40);
+      color: var(--gold);
+      background: rgba(245, 166, 35, .08);
+      letter-spacing: .03em;
+    }
+
+    .about-btns {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .6s .34s, transform .6s .34s;
+    }
+
+    .about-btns.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .about-media {
+      position: relative;
+      opacity: 0;
+      transform: translateX(32px);
+      transition: opacity .7s .2s, transform .7s .2s;
+    }
+
+    .about-media.vis {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .yt-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      background: #000;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, .55);
+      border: 1px solid rgba(255, 255, 255, .10);
+    }
+
+    .yt-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .founded-badge {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      background: var(--gold);
+      color: #000;
+      border-radius: 10px;
+      padding: 10px 16px;
+      text-align: center;
+      font-weight: 800;
+      line-height: 1.2;
+      box-shadow: 0 8px 24px rgba(245, 166, 35, .35);
+    }
+
+    .founded-badge .year {
+      font-size: 26px;
+      display: block;
+    }
+
+    .founded-badge .lbl {
+      font-size: 10px;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      opacity: .75;
+    }
+
+    .dot-deco {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      bottom: -24px;
+      left: -24px;
+      background-image: radial-gradient(circle, rgba(245, 166, 35, .35) 1.5px, transparent 1.5px);
+      background-size: 14px 14px;
+      border-radius: 8px;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .dot-deco-2 {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      top: -18px;
+      right: -18px;
+      background-image: radial-gradient(circle, rgba(245, 166, 35, .22) 1.5px, transparent 1.5px);
+      background-size: 12px 12px;
+      border-radius: 8px;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* ══════════════════════════
+       GALLERY SECTION
+    ══════════════════════════ */
+    .gallery-section {
+      background: var(--stats-bg);
+      padding: 88px 52px;
+      border-top: 1px solid var(--stats-border);
+      transition: background .3s, border-color .3s;
+    }
+
+    .gallery-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .gallery-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .6s, transform .6s;
+    }
+
+    .gallery-label.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gallery-title {
+      font-size: clamp(26px, 3vw, 40px);
+      font-weight: 800;
+      line-height: 1.14;
+      color: var(--stats-num);
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .6s .08s, transform .6s .08s;
+    }
+
+    .gallery-title.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gallery-desc {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--stats-label);
+      margin-bottom: 28px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .6s .14s, transform .6s .14s;
+    }
+
+    .gallery-desc.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gallery-btn {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .6s .20s, transform .6s .20s;
+    }
+
+    .gallery-btn.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gallery-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+      height: 420px;
+      opacity: 0;
+      transform: translateX(28px);
+      transition: opacity .7s .18s, transform .7s .18s;
+    }
+
+    .gallery-photos.vis {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .g-item {
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      background: rgba(245, 166, 35, .08);
+      border: 1px solid rgba(255, 255, 255, .07);
+      cursor: pointer;
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .g-item:hover {
+      transform: scale(1.025);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, .5);
+    }
+
+    .g-item.g-tall {
+      grid-row: 1 / 3;
+      grid-column: 1 / 2;
+    }
+
+    .g-item.g-sm-top {
+      grid-row: 1 / 2;
+      grid-column: 2 / 3;
+    }
+
+    .g-item.g-sm-bot {
+      grid-row: 2 / 3;
+      grid-column: 2 / 3;
+    }
+
+    .g-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(.85);
+      transition: filter .4s, transform .5s;
+    }
+
+    .g-item:hover img {
+      filter: brightness(.65);
+      transform: scale(1.05);
+    }
+
+    .g-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 20px 16px 12px;
+      background: linear-gradient(to top, rgba(0, 0, 0, .72) 0%, transparent 100%);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: .03em;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity .3s, transform .3s;
+    }
+
+    .g-item:hover .g-caption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ══════════════════════════
+       BIDANG GARAPAN SECTION
+    ══════════════════════════ */
+    .bidang-section {
+      background: var(--bg);
+      padding: 96px 52px;
+      border-top: 1px solid var(--stats-border);
+      transition: background .3s, border-color .3s;
+    }
+
+    .bidang-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .bidang-header {
+      text-align: center;
+      margin-bottom: 60px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .6s, transform .6s;
+    }
+
+    .bidang-header.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .bidang-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .bidang-title {
+      font-size: clamp(30px, 4vw, 52px);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--stats-num);
+      margin-bottom: 18px;
+    }
+
+    .bidang-desc {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--stats-label);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .bidang-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .bidang-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 36px 28px 32px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .55s, transform .55s, background .3s, border-color .3s, box-shadow .3s;
+    }
+
+    [data-theme="light"] .bidang-card {
+      background: #f8f8fa;
+      border-color: rgba(0, 0, 0, 0.08);
+    }
+
+    .bidang-card.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .bidang-card:hover {
+      background: rgba(245, 166, 35, 0.07);
+      border-color: rgba(245, 166, 35, 0.30);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .12);
+    }
+
+    .bidang-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 22px;
+      color: #fff;
+      transition: background .3s, border-color .3s, color .3s;
+    }
+
+    [data-theme="light"] .bidang-icon {
+      background: rgba(0, 0, 0, 0.06);
+      border-color: rgba(0, 0, 0, 0.10);
+      color: #333;
+    }
+
+    .bidang-card:hover .bidang-icon {
+      background: rgba(245, 166, 35, 0.15);
+      border-color: rgba(245, 166, 35, 0.35);
+      color: var(--gold);
+    }
+
+    .bidang-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--stats-num);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .bidang-card-desc {
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--stats-label);
+    }
+
+    /* ══════════════════════════
+       PROGRAM UNGGULAN SECTION
+    ══════════════════════════ */
+    .program-section {
+      background: var(--stats-bg);
+      padding: 96px 52px;
+      border-top: 1px solid var(--stats-border);
+      transition: background .3s, border-color .3s;
+    }
+
+    .program-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .program-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+    }
+
+    .program-header-left {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .6s, transform .6s;
+    }
+
+    .program-header-left.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .program-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .program-title {
+      font-size: clamp(26px, 3.2vw, 42px);
+      font-weight: 800;
+      line-height: 1.12;
+      color: var(--stats-num);
+    }
+
+    .program-title span {
+      color: var(--gold);
+      display: block;
+    }
+
+    .btn-show-more {
+      background: transparent;
+      color: var(--stats-num);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      border-radius: 100px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 26px;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .6s .1s, transform .6s .1s, border-color .2s, color .2s;
+      flex-shrink: 0;
+    }
+
+    .btn-show-more.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .btn-show-more:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    [data-theme="light"] .btn-show-more {
+      color: #111;
+      border-color: rgba(0, 0, 0, 0.25);
+    }
+
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .prog-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .55s, transform .55s, box-shadow .3s, border-color .3s, background .3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    [data-theme="light"] .prog-card {
+      background: #f8f8fa;
+      border-color: rgba(0, 0, 0, 0.08);
+    }
+
+    .prog-card.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .prog-card:hover {
+      box-shadow: 0 16px 48px rgba(0, 0, 0, .15);
+      border-color: rgba(245, 166, 35, 0.35);
+    }
+
+    .prog-thumb {
+      width: 100%;
+      aspect-ratio: 16/10;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.06);
+      position: relative;
+    }
+
+    .prog-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(.88);
+      transition: transform .5s, filter .4s;
+    }
+
+    .prog-card:hover .prog-thumb img {
+      transform: scale(1.06);
+      filter: brightness(.7);
+    }
+
+    .prog-thumb-placeholder {
+      width: 100%;
+      height: 100%;
+      background-image:
+        linear-gradient(45deg, rgba(255, 255, 255, .04) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 255, 255, .04) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, .04) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, .04) 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0px;
+    }
+
+    [data-theme="light"] .prog-thumb-placeholder {
+      background-image:
+        linear-gradient(45deg, rgba(0, 0, 0, .04) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(0, 0, 0, .04) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(0, 0, 0, .04) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(0, 0, 0, .04) 75%);
+      background-color: #eee;
+    }
+
+    .prog-body {
+      padding: 18px 20px 20px;
+    }
+
+    .prog-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      background: rgba(245, 166, 35, .18);
+      color: var(--gold);
+      border-radius: 100px;
+      padding: 4px 12px;
+      margin-bottom: 10px;
+    }
+
+    .prog-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--stats-num);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .prog-desc {
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: var(--stats-label);
+      margin-bottom: 16px;
+    }
+
+    .prog-footer {
+      border-top: 1px solid rgba(255, 255, 255, .07);
+      padding-top: 14px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    [data-theme="light"] .prog-footer {
+      border-top-color: rgba(0, 0, 0, 0.08);
+    }
+
+    .prog-detail {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--stats-label);
+      letter-spacing: .06em;
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .prog-detail:hover {
+      color: var(--gold);
+    }
+
+    /* ══════════════════════════
+       PODCAST SECTION
+    ══════════════════════════ */
+    .podcast-section {
+      background: var(--bg);
+      padding: 96px 52px;
+      border-top: 1px solid var(--stats-border);
+      transition: background .3s, border-color .3s;
+    }
+
+    .podcast-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .podcast-left {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .6s, transform .6s;
+    }
+
+    .podcast-left.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .podcast-sup {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .podcast-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--stats-label);
+      margin-bottom: 18px;
+    }
+
+    .podcast-title {
+      font-size: clamp(28px, 3.2vw, 44px);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--stats-num);
+      margin-bottom: 0;
+    }
+
+    .podcast-title .accent {
+      color: var(--gold);
+    }
+
+    .podcast-desc {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--stats-label);
+      margin-top: 20px;
+      margin-bottom: 28px;
+    }
+
+    .podcast-open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #1DB954;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s, filter .2s;
+    }
+
+    .podcast-open-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(29, 185, 84, .4);
+      filter: brightness(1.08);
+    }
+
+    .podcast-embed-wrap {
+      opacity: 0;
+      transform: translateX(28px);
+      transition: opacity .7s .15s, transform .7s .15s;
+    }
+
+    .podcast-embed-wrap.vis {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .spotify-frame {
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, .55);
+      border: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .spotify-frame iframe {
+      width: 100%;
+      height: 232px;
+      border: none;
+      display: block;
+    }
+
+    /* ══════════════════════════
+       DOKUMENTASI SECTION
+    ══════════════════════════ */
+    .dokumentasi-section {
+      background: var(--bg);
+      padding: 88px 52px;
+      border-top: 1px solid var(--stats-border);
+      transition: background .3s, border-color .3s;
+    }
+
+    .dokumentasi-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .dokumentasi-header {
+      margin-bottom: 40px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .6s, transform .6s;
+    }
+
+    .dokumentasi-header.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .dokumentasi-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .dokumentasi-title {
+      font-size: clamp(26px, 3vw, 40px);
+      font-weight: 800;
+      line-height: 1.14;
+      color: var(--stats-num);
+    }
+
+    .dok-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .dok-item {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .5s, transform .5s, box-shadow .3s;
+    }
+
+    .dok-item.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .dok-item.hidden {
+      display: none;
+    }
+
+    .dok-item.dok-placeholder {
+      background: linear-gradient(135deg, rgba(245, 166, 35, .08), rgba(245, 166, 35, .03));
+    }
+
+    .dok-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s, filter .4s;
+      filter: brightness(.88);
+    }
+
+    .dok-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0);
+      transition: background .3s;
+    }
+
+    .dok-item:hover img {
+      transform: scale(1.06);
+      filter: brightness(.65);
+    }
+
+    .dok-item:hover .dok-overlay {
+      background: rgba(0, 0, 0, .15);
+    }
+
+    .dok-item:hover {
+      box-shadow: 0 16px 40px rgba(0, 0, 0, .5);
+    }
+
+    .dok-footer {
+      display: flex;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .6s .2s, transform .6s .2s;
+    }
+
+    .dok-footer.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .btn-show-more-dok {
+      background: transparent;
+      color: var(--stats-num);
+      border: 1.5px solid rgba(255, 255, 255, 0.30);
+      border-radius: 100px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 40px;
+      cursor: pointer;
+      transition: border-color .2s, color .2s, transform .2s;
+    }
+
+    .btn-show-more-dok:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    [data-theme="light"] .btn-show-more-dok {
+      color: #111;
+      border-color: rgba(0, 0, 0, 0.25);
+    }
+
+    /* ══════════════════════════
+       TESTIMONI SECTION
+    ══════════════════════════ */
+    .testi-section {
+      background: var(--stats-bg);
+      padding: 96px 52px;
+      border-top: 1px solid var(--stats-border);
+      transition: background .3s, border-color .3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testi-section::before {
+      content: '"';
+      position: absolute;
+      top: 20px;
+      left: 52px;
+      font-size: 280px;
+      font-weight: 900;
+      line-height: 1;
+      color: rgba(245, 166, 35, .04);
+      pointer-events: none;
+      font-family: Georgia, serif;
+    }
+
+    .testi-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .testi-header {
+      text-align: center;
+      margin-bottom: 56px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .6s, transform .6s;
+    }
+
+    .testi-header.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .testi-sup {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .testi-title {
+      font-size: clamp(28px, 3.4vw, 46px);
+      font-weight: 800;
+      line-height: 1.12;
+      color: var(--stats-num);
+      margin-bottom: 14px;
+    }
+
+    .testi-sub {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--stats-label);
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .testi-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 20px;
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .55s, transform .55s, background .3s, border-color .3s, box-shadow .3s;
+    }
+
+    .testi-card.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .testi-card:hover {
+      background: rgba(245, 166, 35, 0.06);
+      border-color: rgba(245, 166, 35, 0.22);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, .4);
+    }
+
+    .testi-card::before {
+      content: '"';
+      position: absolute;
+      top: -10px;
+      right: 20px;
+      font-size: 120px;
+      font-weight: 900;
+      line-height: 1;
+      color: rgba(245, 166, 35, .08);
+      pointer-events: none;
+      font-family: Georgia, serif;
+    }
+
+    .testi-stars {
+      font-size: 15px;
+      color: var(--gold);
+      margin-bottom: 18px;
+      letter-spacing: 2px;
+    }
+
+    .testi-body {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--stats-label);
+      margin-bottom: 24px;
+      font-style: italic;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid rgba(255, 255, 255, .07);
+      padding-top: 20px;
+    }
+
+    .testi-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(245, 166, 35, .40), rgba(245, 166, 35, .15));
+      border: 2px solid rgba(245, 166, 35, .35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .testi-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--stats-num);
+      line-height: 1.3;
+    }
+
+    .testi-role {
+      font-size: 11.5px;
+      color: var(--stats-label);
+      margin-top: 2px;
+    }
+
+    /* ══════════════════════════
+       FAQ SECTION
+    ══════════════════════════ */
+    .faq-section {
+      background: var(--bg);
+      padding: 96px 52px;
+      border-top: 1px solid var(--stats-border);
+      transition: background .3s, border-color .3s;
+    }
+
+    .faq-inner {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-header {
+      text-align: center;
+      margin-bottom: 56px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .6s, transform .6s;
+    }
+
+    .faq-header.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .faq-sup {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .faq-title {
+      font-size: clamp(28px, 3.4vw, 46px);
+      font-weight: 800;
+      line-height: 1.12;
+      color: var(--stats-num);
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.03);
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .5s, transform .5s, border-color .3s, background .3s;
+    }
+
+    .faq-item.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .faq-item.open {
+      border-color: rgba(245, 166, 35, 0.30);
+      background: rgba(245, 166, 35, 0.04);
+    }
+
+    .faq-q {
+      width: 100%;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--stats-num);
+      text-align: left;
+      transition: color .2s;
+    }
+
+    .faq-item.open .faq-q {
+      color: var(--gold);
+    }
+
+    .faq-arrow {
+      flex-shrink: 0;
+      color: var(--stats-label);
+      transition: transform .35s, color .2s;
+    }
+
+    .faq-item.open .faq-arrow {
+      transform: rotate(180deg);
+      color: var(--gold);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease, padding .3s;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 300px;
+    }
+
+    .faq-a p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--stats-label);
+      padding: 0 24px 22px;
+    }
+
+    /* ══════════════════════════
+       CTA SECTION
+    ══════════════════════════ */
+    .cta-section {
+      padding: 0 52px 96px;
+      background: var(--bg);
+      transition: background .3s;
+    }
+
+    .cta-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, rgba(245, 166, 35, .14) 0%, rgba(245, 166, 35, .04) 100%);
+      border: 1px solid rgba(245, 166, 35, .22);
+      border-radius: 28px;
+      padding: 72px 52px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s, transform .7s;
+    }
+
+    .cta-inner.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cta-inner::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 166, 35, .18), transparent 68%);
+      pointer-events: none;
+    }
+
+    .cta-inner::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 166, 35, .12), transparent 68%);
+      pointer-events: none;
+    }
+
+    .cta-title {
+      font-size: clamp(28px, 3.8vw, 52px);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--stats-num);
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-desc {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--stats-label);
+      max-width: 520px;
+      margin: 0 auto 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-btns {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-btn-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      padding: 14px 32px;
+    }
+
+    .cta-btn-sec {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      padding: 14px 32px;
+    }
+
+    /* ══════════════════════════
+       FOOTER
+    ══════════════════════════ */
+    .footer {
+      background: #080809;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 72px 52px 0;
+      transition: background .3s;
+    }
+
+    [data-theme="light"] .footer {
+      background: #f4f4f6;
+      border-top-color: rgba(0, 0, 0, 0.08);
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    [data-theme="light"] .footer-inner {
+      border-bottom-color: rgba(0, 0, 0, 0.08);
+    }
+
+    .footer-brand {}
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .footer-logo img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .footer-logo span {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: .06em;
+    }
+
+    .footer-addr {
+      font-size: 13px;
+      line-height: 1.9;
+      color: rgba(255, 255, 255, .38);
+    }
+
+    [data-theme="light"] .footer-addr {
+      color: rgba(0, 0, 0, .40);
+    }
+
+    .footer-col-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, .52);
+      transition: color .2s;
+    }
+
+    [data-theme="light"] .footer-links li {
+      color: rgba(0, 0, 0, .45);
+    }
+
+    .footer-links li svg {
+      flex-shrink: 0;
+      opacity: .6;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      font-size: 13px;
+      color: rgba(255, 255, 255, .52);
+      transition: color .2s;
+    }
+
+    [data-theme="light"] .footer-links a {
+      color: rgba(0, 0, 0, .45);
+    }
+
+    .footer-links a:hover,
+    .footer-links li:hover {
+      color: var(--gold);
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .footer-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .social-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, .55);
+      text-decoration: none;
+      transition: background .2s, border-color .2s, color .2s, transform .2s;
+    }
+
+    [data-theme="light"] .social-btn {
+      border-color: rgba(0, 0, 0, 0.12);
+      background: rgba(0, 0, 0, 0.04);
+      color: rgba(0, 0, 0, .50);
+    }
+
+    .social-btn:hover {
+      background: rgba(245, 166, 35, .15);
+      border-color: rgba(245, 166, 35, .40);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .28);
+    }
+
+    [data-theme="light"] .footer-bottom p {
+      color: rgba(0, 0, 0, .30);
+    }
+
+    .footer-bottom-right {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-bottom-right a {
+      font-size: 12px;
+      text-decoration: none;
+      color: rgba(255, 255, 255, .28);
+      transition: color .2s;
+    }
+
+    [data-theme="light"] .footer-bottom-right a {
+      color: rgba(0, 0, 0, .30);
+    }
+
+    .footer-bottom-right a:hover {
+      color: var(--gold);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:960px) {
+      .navbar {
+        padding: 13px 18px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 80px 18px 60px;
+        height: auto;
+        min-height: 85vh;
+      }
+
+      .cards-area {
+        display: none;
+      }
+
+      .stats-bar {
+        padding: 28px 14px;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .stat-div {
+        display: none;
+      }
+
+      .stat-item {
+        flex: 0 0 45%;
+      }
+
+      .scroll-hint {
+        left: 18px;
+      }
+
+      .about-section,
+      .gallery-section,
+      .bidang-section,
+      .program-section,
+      .podcast-section,
+      .testi-section,
+      .faq-section,
+      .cta-section,
+      .dokumentasi-section {
+        padding: 64px 18px;
+      }
+
+      .cta-section {
+        padding-bottom: 64px;
+      }
+
+      .cta-inner {
+        padding: 48px 24px;
+      }
+
+      .program-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .program-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .bidang-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .about-inner {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .gallery-inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .gallery-photos {
+        grid-template-columns: 1fr 1fr;
+        height: 300px;
+      }
+
+      .g-item.g-tall {
+        grid-row: 1 / 3;
+      }
+
+      .testi-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .podcast-inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .dok-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .footer {
+        padding: 48px 18px 0;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+
+      .footer-bottom {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+
+    @media(max-width:520px) {
+      .bidang-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .testi-section::before {
+        font-size: 160px;
+      }
+    }
+  </style>
+</head>
+
+<script>
+  (function(){
+    var saved = localStorage.getItem('immapa-theme');
+    if(saved) document.getElementById('htmlRoot').setAttribute('data-theme', saved);
+    new MutationObserver(function(m){
+      m.forEach(function(x){
+        if(x.attributeName==='data-theme')
+          localStorage.setItem('immapa-theme', document.getElementById('htmlRoot').getAttribute('data-theme'));
+      });
+    }).observe(document.getElementById('htmlRoot'),{attributes:true});
+  })();
+</script>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      <img src="assets/img/logo-immapa.png" alt="IMMAPA" class="nav-logo-img" />
+      <span class="nav-logo-name">IMMAPA</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="program.html">Program</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="benefits.html">Benefits</a></li>
+      <li><a href="catalog.html">Catalog</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle tema">
+        <span class="t-icon t-sun">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </span>
+        <span class="t-icon t-moon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </span>
+      </button>
+      <a href="join.html">
+        <button class="btn-join">Join Us</button>
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <span class="line"><span>Ikatan Mahasiswa</span></span>
+        <span class="line"><span>Maluku, Papua</span></span>
+        <span class="line"><span>&amp; NTT</span></span>
+      </h1>
+      <p class="hero-tagline">Kitorang Bisa Kitorang Basodara</p>
+      <p class="hero-desc">
+        IMMAPA adalah rumah bagi mahasiswa Indonesia Timur —
+        tempat berkembang, berbudaya, dan bersatu dalam satu semangat.
+      </p>
+      <div class="hero-btns">
+        <a href="join.html">
+          <button class="btn-primary">Join Us</button>
+        </a>
+        <button class="btn-outline"
+          onclick="document.getElementById('program').scrollIntoView({behavior:'smooth'})">Lihat Program</button>
+      </div>
+    </div>
+
+    <div class="cards-area" id="prestasiCards">
+      <!-- Diisi oleh loadPrestasi() dari Firebase -->
+    </div>
+
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>Scroll
+    </div>
+
+    <div class="ticker-wrap">
+      <div class="ticker-track" id="ticker"></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar" id="statsBar">
+    <div class="stat-item">
+      <div class="stat-row"><span class="stat-num" id="sMember">0</span><span class="stat-unit">+</span></div>
+      <div class="stat-label">Anggota Aktif</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat-item">
+      <div class="stat-row"><span class="stat-num" id="sYears">0</span></div>
+      <div class="stat-label">Tahun Berdiri</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat-item">
+      <div class="stat-row"><span class="stat-num" id="sProker">0</span><span class="stat-unit">+</span></div>
+      <div class="stat-label">Program Kerja</div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="about-inner">
+      <div>
+        <p class="about-label" data-anim>TENTANG KAMI</p>
+        <h2 class="about-title" data-anim>Profil Singkat<br>IMMAPA</h2>
+        <p class="about-desc" data-anim>
+          IMMAPA (Ikatan Mahasiswa Maluku, Papua &amp; NTT) didirikan tahun 2009 sebagai wadah
+          mahasiswa Indonesia Timur di perguruan tinggi. Kami membangun kebersamaan,
+          meningkatkan SDM, dan melestarikan budaya daerah.
+        </p>
+        <div class="about-tags" data-anim>
+          <span class="tag">Maluku</span>
+          <span class="tag">Papua</span>
+          <span class="tag">NTT</span>
+          <span class="tag">#Kitorang</span>
+          <span class="tag">Budaya</span>
+          <span class="tag">Solidaritas</span>
+        </div>
+        <div class="about-btns" data-anim>
+          <a href="about.html"><button class="btn-primary">Selengkapnya</button></a>
+        </div>
+      </div>
+      <div class="about-media" data-anim-right>
+        <div class="dot-deco"></div>
+        <div class="dot-deco-2"></div>
+        <div class="yt-wrapper">
+          <iframe class="yt-embed-iframe"
+            src="https://www.youtube.com/embed/C7jLAdVjVRE?rel=0&modestbranding=1&color=white"
+            title="Video Profil IMMAPA"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="founded-badge">
+          <span class="year">2009</span>
+          <span class="lbl">Berdiri</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-section" id="gallery">
+    <div class="gallery-inner">
+      <div>
+        <p class="gallery-label" data-anim>KENAL KAMI LEBIH DEKAT</p>
+        <h2 class="gallery-title" data-anim>Lihat Semangat<br>IMMAPA Beraksi</h2>
+        <p class="gallery-desc" data-anim>
+          Dari festival budaya hingga pengabdian masyarakat —
+          saksikan perjalanan dan semangat mahasiswa Indonesia Timur
+          yang tak pernah padam.
+        </p>
+        <div class="gallery-btn" data-anim>
+          <a href="gallery.html"><button class="btn-primary">Lihat Semua Kegiatan</button></a>
+        </div>
+      </div>
+      <!-- <div class="gallery-photos" data-anim-right id="galleryPhotosHome">
+      <div class="g-item g-tall">
+        <img src="assets/img/gallery-1.jpeg" alt="Pertunjukan IMMAPA"
+             onerror="this.style.background='linear-gradient(135deg,#1a1a28,#2a2030)'"/>
+        <div class="g-caption">🎭 Pertunjukan Budaya 2024</div>
+      </div>
+      <div class="g-item g-sm-top">
+        <img src="assets/img/gallery-2.jpeg" alt="Foto Bersama IMMAPA"
+             onerror="this.style.background='linear-gradient(135deg,#1a2228,#102030)'"/>
+        <div class="g-caption">🤝 Kumpul Keluarga Besar</div>
+      </div>
+      <div class="g-item g-sm-bot">
+        <img src="assets/img/gallery-3.jpeg" alt="Kegiatan IMMAPA"
+             onerror="this.style.background='linear-gradient(135deg,#1a2818,#0a2010)'"/>
+        <div class="g-caption">🌿 Pengabdian Masyarakat</div>
+      </div>
+    </div> -->
+      <div class="gallery-photos" data-anim-right id="galleryPhotosHome">
+        <div class="g-item g-tall" id="gHome0" style="background:linear-gradient(135deg,#1a1a28,#2a2030)">
+          <div class="g-caption">🎭 Pertunjukan Budaya</div>
+        </div>
+        <div class="g-item g-sm-top" id="gHome1" style="background:linear-gradient(135deg,#1a2228,#102030)">
+          <div class="g-caption">🤝 Kumpul Keluarga Besar</div>
+        </div>
+        <div class="g-item g-sm-bot" id="gHome2" style="background:linear-gradient(135deg,#1a2818,#0a2010)">
+          <div class="g-caption">🌿 Pengabdian Masyarakat</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIDANG GARAPAN -->
+  <section class="bidang-section" id="program">
+    <div class="bidang-inner">
+      <div class="bidang-header" data-anim>
+        <p class="bidang-label">RUANG LINGKUP</p>
+        <h2 class="bidang-title">Bidang Garapan IMMAPA</h2>
+        <p class="bidang-desc">Kami hadir di berbagai lini kehidupan mahasiswa — dari akademik hingga pengabdian nyata.
+        </p>
+      </div>
+      <div class="bidang-grid">
+        <div class="bidang-card" data-anim style="transition-delay:.05s">
+          <div class="bidang-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg></div>
+          <h3 class="bidang-card-title">Pendidikan</h3>
+          <p class="bidang-card-desc">Bimbingan belajar, study group, beasiswa, dan mentoring akademik untuk mendorong
+            prestasi anggota.</p>
+        </div>
+        <div class="bidang-card" data-anim style="transition-delay:.12s">
+          <div class="bidang-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg></div>
+          <h3 class="bidang-card-title">Pengabdian Masyarakat</h3>
+          <p class="bidang-card-desc">Bakti sosial, relawan daerah, dan program pemberdayaan komunitas lokal di kampung
+            halaman.</p>
+        </div>
+        <div class="bidang-card" data-anim style="transition-delay:.19s">
+          <div class="bidang-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg></div>
+          <h3 class="bidang-card-title">Organisasi &amp; Kepemimpinan</h3>
+          <p class="bidang-card-desc">Pelatihan leadership, manajemen organisasi, dan pengembangan karakter pemimpin
+            masa depan.</p>
+        </div>
+        <div class="bidang-card" data-anim style="transition-delay:.26s">
+          <div class="bidang-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg></div>
+          <h3 class="bidang-card-title">Seni &amp; Budaya</h3>
+          <p class="bidang-card-desc">Pelestarian tarian, musik, dan kesenian tradisional Maluku, Papua, dan NTT lewat
+            festival tahunan.</p>
+        </div>
+        <div class="bidang-card" data-anim style="transition-delay:.33s">
+          <div class="bidang-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path
+                d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32" />
+            </svg></div>
+          <h3 class="bidang-card-title">Olahraga</h3>
+          <p class="bidang-card-desc">IMMAPA Fun Sport merupakan kegiatan fisik untuk menjaga kesehatan anggota.</p>
+        </div>
+        <div class="bidang-card" data-anim style="transition-delay:.40s">
+          <div class="bidang-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2" />
+              <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+              <line x1="12" y1="12" x2="12" y2="16" />
+              <line x1="10" y1="14" x2="14" y2="14" />
+            </svg></div>
+          <h3 class="bidang-card-title">Karir &amp; Wirausaha</h3>
+          <p class="bidang-card-desc">Workshop karir, networking alumni, mock interview, dan inkubasi ide bisnis anggota
+            IMMAPA.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAM UNGGULAN -->
+  <section class="program-section" id="program-unggulan">
+    <div class="program-inner">
+      <div class="program-header">
+        <div class="program-header-left" data-anim>
+          <p class="program-label">PROGRAM UNGGULAN</p>
+          <h2 class="program-title">Kegiatan Seru<span>yang Bisa Kamu Ikuti!</span></h2>
+        </div>
+        <a href="program.html"><button class="btn-show-more" data-anim>Show More</button></a>
+      </div>
+      <div class="program-grid" id="programGrid">
+        <!-- Diisi oleh loadProker() dari Firebase -->
+        <div class="prog-card" data-anim style="transition-delay:.06s">
+          <div class="prog-thumb">
+            <div class="prog-thumb-placeholder"></div>
+          </div>
+          <div class="prog-body">
+            <span class="prog-tag">Budaya</span>
+            <h3 class="prog-title">Cendrawaku</h3>
+            <p class="prog-desc" style="flex:1;">Acara puncak IMMAPA berupa festival budaya sebagai penutup kepengurusan, menampilkan
+              tarian, musik, dan kuliner khas Indonesia Timur.</p>
+            <div class="prog-footer"><a href="program.html" class="prog-detail">Detail →</a></div>
+          </div>
+        </div>
+        <div class="prog-card" data-anim style="transition-delay:.14s">
+          <div class="prog-thumb">
+            <div class="prog-thumb-placeholder"></div>
+          </div>
+          <div class="prog-body">
+            <span class="prog-tag">Penampilan</span>
+            <h3 class="prog-title">Torang Bagoyang</h3>
+            <p class="prog-desc" style="flex:1;">Bergabung bersama di lingkungan luar Universitas Telkom dengan menampilkan tarian dan
+              nyanyian khas dari Indonesia Timur.</p>
+            <div class="prog-footer"><a href="program.html" class="prog-detail">Detail →</a></div>
+          </div>
+        </div>
+        <div class="prog-card" data-anim style="transition-delay:.22s">
+          <div class="prog-thumb">
+            <div class="prog-thumb-placeholder"></div>
+          </div>
+          <div class="prog-body">
+            <span class="prog-tag">Sosial</span>
+            <h3 class="prog-title">Charity</h3>
+            <p class="prog-desc" style="flex:1;">Melakukan kegiatan sosial di sebuah desa untuk memberdayakan masyarakat dan menjalin
+              kebersamaan.</p>
+            <div class="prog-footer"><a href="program.html" class="prog-detail">Detail →</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PODCAST -->
+  <section class="podcast-section" id="podcast">
+    <div class="podcast-inner">
+      <div class="podcast-left" data-anim>
+        <p class="podcast-sup">PODCAST</p>
+        <p class="podcast-eyebrow">IMMAPA</p>
+        <h2 class="podcast-title">
+          Dengerin Cerita<br>
+          <span class="accent">Timur Berbicara</span>
+        </h2>
+        <p class="podcast-desc">
+          Podcast resmi IMMAPA — ngobrol santai tentang pengalaman rantau,
+          budaya, akademik, dan inspirasi dari anggota &amp; alumni.
+          Dengerin langsung di Spotify!
+        </p>
+        <a href="https://open.spotify.com/show/39D2P32PJJdoIJsWl0hpWr" target="_blank" rel="noopener"
+          class="podcast-open-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
+          </svg>
+          Buka di Spotify
+        </a>
+      </div>
+      <div class="podcast-embed-wrap" data-anim-right>
+        <div class="spotify-frame">
+          <iframe class="spotify-embed-iframe"
+            src="https://open.spotify.com/embed/show/39D2P32PJJdoIJsWl0hpWr?utm_source=generator&theme=0"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"
+            title="Podcast IMMAPA – Timur Berbicara">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOKUMENTASI -->
+  <section class="dokumentasi-section" id="dokumentasi">
+    <div class="dokumentasi-inner">
+      <div class="dokumentasi-header" data-anim>
+        <p class="dokumentasi-label">DOKUMENTASI</p>
+        <h2 class="dokumentasi-title">Momen Terbaik<br>Yang Kami Abadikan</h2>
+      </div>
+      <div class="dok-grid" id="dokGrid">
+        <div class="dok-item" data-anim style="transition-delay:.04s">
+          <img src="assets/img/dok-1.jpeg" alt="Dokumentasi IMMAPA"
+            onerror="this.parentElement.classList.add('dok-placeholder')" />
+          <div class="dok-overlay"></div>
+        </div>
+        <div class="dok-item" data-anim style="transition-delay:.08s">
+          <img src="assets/img/dok-2.jpeg" alt="Dokumentasi IMMAPA"
+            onerror="this.parentElement.classList.add('dok-placeholder')" />
+          <div class="dok-overlay"></div>
+        </div>
+        <div class="dok-item" data-anim style="transition-delay:.12s">
+          <img src="assets/img/dok-3.jpeg" alt="Dokumentasi IMMAPA"
+            onerror="this.parentElement.classList.add('dok-placeholder')" />
+          <div class="dok-overlay"></div>
+        </div>
+        <div class="dok-item" data-anim style="transition-delay:.16s">
+          <img src="assets/img/dok-4.jpeg" alt="Dokumentasi IMMAPA"
+            onerror="this.parentElement.classList.add('dok-placeholder')" />
+          <div class="dok-overlay"></div>
+        </div>
+        <div class="dok-item" data-anim style="transition-delay:.20s">
+          <img src="assets/img/dok-5.jpeg" alt="Dokumentasi IMMAPA"
+            onerror="this.parentElement.classList.add('dok-placeholder')" />
+          <div class="dok-overlay"></div>
+        </div>
+        <div class="dok-item" data-anim style="transition-delay:.24s">
+          <img src="assets/img/dok-6.jpeg" alt="Dokumentasi IMMAPA"
+            onerror="this.parentElement.classList.add('dok-placeholder')" />
+          <div class="dok-overlay"></div>
+        </div>
+        <!-- Extra hidden -->
+        <div class="dok-item dok-extra hidden" data-anim style="transition-delay:.04s">
+          <img src="assets/img/dok-7.jpeg" alt="Dokumentasi IMMAPA"
+            onerror="this.parentElement.classList.add('dok-placeholder')" />
+          <div class="dok-overlay"></div>
+        </div>
+        <div class="dok-item dok-extra hidden" data-anim style="transition-delay:.08s">
+          <img src="assets/img/dok-8.jpeg" alt="Dokumentasi IMMAPA"
+            onerror="this.parentElement.classList.add('dok-placeholder')" />
+          <div class="dok-overlay"></div>
+        </div>
+        <div class="dok-item dok-extra hidden" data-anim style="transition-delay:.12s">
+          <img src="assets/img/dok-9.jpeg" alt="Dokumentasi IMMAPA"
+            onerror="this.parentElement.classList.add('dok-placeholder')" />
+          <div class="dok-overlay"></div>
+        </div>
+      </div>
+      <div class="dok-footer" data-anim id="dokFooter">
+        <a href="gallery.html"><button class="btn-show-more-dok" id="dokShowMore">Lihat Semua Dokumentasi</button></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONI -->
+  <section class="testi-section" id="testimoni">
+    <div class="testi-inner">
+      <div class="testi-header" data-anim>
+        <p class="testi-sup">KATA MEREKA</p>
+        <h2 class="testi-title">Cerita dari Keluarga IMMAPA</h2>
+        <p class="testi-sub">Apa kata mereka yang sudah menjadi bagian dari keluarga kami?</p>
+      </div>
+      <div class="testi-grid" id="testiGrid">
+        <!-- Diisi oleh loadCerita() dari Firebase -->
+        <div class="testi-card" data-anim style="transition-delay:.06s">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-body">"IMMAPA bukan sekadar organisasi — ini keluarga kedua saya di Bandung. Di sini saya
+            belajar mandiri, berbudaya, dan punya teman seperjuangan dari seluruh Indonesia Timur."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">VS</div>
+            <div>
+              <div class="testi-name">Veronika Sumbaty</div>
+              <div class="testi-role">Anggota Aktif · Maluku</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card" data-anim style="transition-delay:.14s">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-body">"Bergabung dengan IMMAPA membuka banyak pintu — dari jaringan pertemanan, pengalaman
+            berorganisasi, sampai kesempatan tampil di panggung budaya yang luar biasa."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">MR</div>
+            <div>
+              <div class="testi-name">Made Ruru</div>
+              <div class="testi-role">Anggota Aktif · NTT</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card" data-anim style="transition-delay:.22s">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-body">"Saya bangga bisa melestarikan budaya Papua di tanah rantau bersama IMMAPA. Semangat
+            kitorang basodara benar-benar terasa di setiap kegiatan yang kami jalankan."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">GP</div>
+            <div>
+              <div class="testi-name">Glorya Pinata</div>
+              <div class="testi-role">Anggota Aktif · Papua</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section" id="faq">
+    <div class="faq-inner">
+      <div class="faq-header" data-anim>
+        <p class="faq-sup">FAQ</p>
+        <h2 class="faq-title">Hal Yang Paling Sering<br>Ditanyakan?</h2>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item" data-anim style="transition-delay:.05s">
+          <button class="faq-q">
+            Siapa saja yang bisa bergabung dengan IMMAPA?
+            <svg class="faq-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div class="faq-a">
+            <p>Semua mahasiswa aktif Universitas Telkom yang berasal dari wilayah Maluku, Papua, dan NTT — atau yang
+              memiliki ketertarikan dan kepedulian terhadap budaya Indonesia Timur.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-anim style="transition-delay:.10s">
+          <button class="faq-q">
+            Apakah ada biaya untuk bergabung?
+            <svg class="faq-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div class="faq-a">
+            <p>Pendaftaran anggota IMMAPA tidak dipungut biaya. Beberapa kegiatan mungkin memiliki iuran kecil untuk
+              operasional, namun akan diinformasikan secara transparan kepada seluruh anggota.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-anim style="transition-delay:.15s">
+          <button class="faq-q">
+            Apa saja kegiatan rutin IMMAPA?
+            <svg class="faq-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div class="faq-a">
+            <p>IMMAPA memiliki banyak program rutin seperti latihan tari & musik tradisional, bimbingan belajar, bakti
+              sosial, fun sport, serta acara tahunan Cendrawaku dan Torang Bagoyang.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-anim style="transition-delay:.20s">
+          <button class="faq-q">
+            Bagaimana cara mendaftar sebagai anggota?
+            <svg class="faq-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div class="faq-a">
+            <p>Kamu bisa mendaftar melalui open recruitment yang biasanya diadakan di awal semester, atau langsung
+              menghubungi pengurus IMMAPA melalui Instagram atau WhatsApp kami.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="join">
+    <div class="cta-inner" data-anim>
+      <h2 class="cta-title">Siap Bergabung Bersama IMMAPA?</h2>
+      <p class="cta-desc">Jadilah bagian dari keluarga besar mahasiswa Indonesia Timur yang solid, berprestasi, dan
+        berbudaya.</p>
+      <div class="cta-btns">
+        <a href="join.html">
+          <button class="btn-primary cta-btn-main">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            Daftar Sekarang
+          </button>
+        </a>
+        <button class="btn-outline cta-btn-sec" id="ctaContact">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          Hubungi Kami
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="assets/img/logo-immapa.png" alt="IMMAPA" onerror="this.style.display='none'" />
+          <span>IMMAPA</span>
+        </div>
+        <p class="footer-addr">
+          Universitas Telkom<br>
+          Jl. Telekomunikasi No. 1<br>
+          Bandung, Jawa Barat
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-title">Reach Us</p>
+        <ul class="footer-links">
+          <li>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <span class="footer-email">immapa@telkomuniversity.ac.id</span>
+          </li>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.06 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span class="footer-wa">+62 819-XXXX-XXXX</span>
+          </li>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            Telkom University, Bandung
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-title">Menu</p>
+        <ul class="footer-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#program">Bidang Garapan</a></li>
+          <li><a href="#program-unggulan">Program Unggulan</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#dokumentasi">Dokumentasi</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-title">Connect With Us</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
+              <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" />
+            </svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Spotify">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="TikTok">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.88a8.16 8.16 0 0 0 4.77 1.52V7.01a4.85 4.85 0 0 1-1-.32z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© Copyright 2026 IMMAPA · Ikatan Mahasiswa Maluku, Papua &amp; NTT</p>
+      <div class="footer-bottom-right">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <script type="module">
+    import {
+      initCommon, loadContact, loadMetrics, loadPrestasi,
+      loadGaleriDokumentasi, loadGaleriHome, loadCerita, loadFaq, loadProker, loadMedia
+    } from "./assets/js/user.js";
+
+    const phrases = ["Berprestasi", "Berkarakter", "Berbudaya", "Basodara", "Indonesia Timur"];
+    const track = document.getElementById("ticker");
+    if (track) {
+      let th = "";
+      for (let i = 0; i < 20; i++) phrases.forEach(p => { th += `<span class="ticker-item">${p}</span>`; });
+      track.innerHTML = th + th;
+    }
+
+    const iob = initCommon();
+    loadMetrics();
+    loadPrestasi();
+    loadMedia();
+    loadProker({ limit: 3 });
+    loadGaleriHome();
+    loadGaleriDokumentasi();
+    loadCerita(iob);
+    loadFaq(iob);
+    loadContact();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Katalog | IMMAPA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --accent: #1E3A8A; --accent-light: #EFF6FF; --accent-mid: #3B82F6;
+      --surface: #fff; --bg: #F0F4FF; --border: rgba(0,0,0,0.08);
+      --text: #0F172A; --muted: #64748B;
+      --green: #10b981; --green-bg: #ECFDF5;
+      --red: #ef4444; --red-bg: #FEF2F2;
+      --amber: #f59e0b; --amber-bg: #FFFBEB;
+    }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar { width: 220px; background: #1A1953; padding: 20px 0; display: flex; flex-direction: column; gap: 2px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; }
+    .sidebar-logo { padding: 0 20px 16px; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 8px; }
+    .sidebar-logo span { font-size: 20px; font-weight: 700; color: #fff; letter-spacing: -0.5px; }
+    .sidebar-logo small { display: block; font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+    .nav-section { padding: 8px 20px 6px; font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 20px; color: rgba(255,255,255,0.7); font-size: 13px; font-weight: 500; text-decoration: none; transition: all 0.15s; }
+    .nav-item i { font-size: 18px; flex-shrink: 0; }
+    .nav-item:hover { background: rgba(255,255,255,0.07); color: #fff; }
+    .nav-item.active { background: rgba(59,130,246,0.2); color: #93C5FD; font-weight: 600; border-right: 3px solid #3B82F6; }
+    .main { flex: 1; padding: 28px; overflow: auto; }
+    .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .page-title { font-size: 22px; font-weight: 700; }
+    .page-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+    .metric-card { background: var(--surface); border-radius: 14px; padding: 18px; border: 1px solid var(--border); }
+    .metric-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .metric-icon i { font-size: 20px; }
+    .metric-val { font-size: 28px; font-weight: 700; line-height: 1; }
+    .metric-label { font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 4px; }
+    .metric-trend { font-size: 11px; font-weight: 600; margin-top: 6px; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .filter-tabs { display: flex; gap: 6px; }
+    .filter-tab { padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    .filter-tab:hover { border-color: var(--accent-mid); color: var(--accent); }
+    .filter-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .search-wrap { position: relative; }
+    .search-wrap i { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 16px; color: var(--muted); pointer-events: none; }
+    .search-wrap input { padding: 7px 12px 7px 32px; border: 1px solid var(--border); border-radius: 8px; font-size: 12px; font-family: inherit; background: var(--surface); color: var(--text); outline: none; width: 200px; transition: border 0.15s; }
+    .search-wrap input:focus { border-color: var(--accent-mid); }
+    .view-toggle { display: flex; gap: 4px; }
+    .view-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 16px; transition: all 0.15s; }
+    .view-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-add { display: flex; align-items: center; gap: 6px; padding: 9px 18px; background: var(--accent); color: #fff; border: none; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: opacity 0.15s; }
+    .btn-add:hover { opacity: 0.85; }
+    .form-card { background: var(--surface); border-radius: 16px; border: 1px solid var(--border); margin-bottom: 24px; display: none; }
+    .form-card.show { display: block; }
+    .form-card-header { padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .form-card-title { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .form-card-title i { color: var(--accent); }
+    .form-card-body { padding: 20px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-full { grid-column: 1 / -1; }
+    .field label { font-size: 11px; font-weight: 600; color: var(--muted); display: block; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .field input, .field textarea, .field select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 13px; font-family: inherit; background: var(--bg); color: var(--text); outline: none; transition: border 0.15s; }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--accent-mid); }
+    .field textarea { resize: vertical; min-height: 80px; }
+    /* ✅ file input styling */
+    .field input[type="file"] { padding: 8px 12px; cursor: pointer; }
+    .harga-wrap { position: relative; }
+    .harga-wrap .prefix { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 600; color: var(--muted); pointer-events: none; }
+    .harga-wrap input { padding-left: 40px; }
+    /* preview gambar */
+    .img-preview-wrap { margin-top: 10px; }
+    .img-preview { width: 100px; height: 100px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border); display: none; }
+    .img-preview.show { display: block; }
+    .form-actions { display: flex; gap: 8px; margin-top: 18px; }
+    .btn-save { background: var(--accent); color: #fff; border: none; padding: 10px 24px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: opacity 0.15s; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-save:hover { opacity: 0.85; }
+    .btn-cancel { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .edit-badge { background: var(--amber-bg); color: var(--amber); font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; display: none; }
+    .table-card { background: var(--surface); border-radius: 16px; border: 1px solid var(--border); overflow: hidden; }
+    .table-card table { width: 100%; border-collapse: collapse; }
+    .table-card thead th { padding: 12px 16px; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; background: var(--bg); border-bottom: 1px solid var(--border); white-space: nowrap; }
+    .table-card tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; }
+    .table-card tbody tr:last-child { border-bottom: none; }
+    .table-card tbody tr:hover { background: var(--bg); }
+    .table-card td { padding: 12px 16px; font-size: 13px; vertical-align: middle; }
+    .prod-thumb { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border); background: var(--bg); display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+    .prod-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .prod-thumb i { font-size: 20px; color: var(--muted); }
+    .judul-cell { font-weight: 600; }
+    .sub-cell { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .harga-cell { font-weight: 700; color: var(--accent); font-size: 13px; }
+    .grid-view { display: none; }
+    .grid-view.show { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .table-view { display: block; }
+    .table-view.hide { display: none; }
+    .product-card { background: var(--surface); border-radius: 14px; border: 1px solid var(--border); overflow: hidden; transition: box-shadow 0.15s, transform 0.15s; }
+    .product-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); transform: translateY(-2px); }
+    .product-card-img { width: 100%; aspect-ratio: 1/1; background: var(--bg); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+    .product-card-img img { width: 100%; height: 100%; object-fit: cover; }
+    .product-card-img .no-img { font-size: 40px; color: var(--muted); opacity: 0.3; }
+    .product-card-img .status-dot { position: absolute; top: 10px; right: 10px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #fff; }
+    .status-dot.on { background: var(--green); }
+    .status-dot.off { background: var(--red); }
+    .product-card-body { padding: 14px; }
+    .product-card-name { font-size: 13px; font-weight: 700; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .product-card-desc { font-size: 11px; color: var(--muted); margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .product-card-footer { display: flex; align-items: center; justify-content: space-between; }
+    .product-card-price { font-size: 14px; font-weight: 700; color: var(--accent); }
+    .product-card-actions { display: flex; gap: 4px; }
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+    .badge.aktif { background: var(--green-bg); color: var(--green); }
+    .badge.nonaktif { background: var(--red-bg); color: var(--red); }
+    .toggle-btn { width: 48px; height: 26px; border-radius: 13px; border: none; cursor: pointer; position: relative; transition: background 0.2s; flex-shrink: 0; }
+    .toggle-btn.on { background: var(--green); }
+    .toggle-btn.off { background: #D1D5DB; }
+    .toggle-btn::after { content: ''; position: absolute; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left 0.2s; }
+    .toggle-btn.on::after { left: 26px; }
+    .toggle-btn.off::after { left: 4px; }
+    .action-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; transition: all 0.15s; color: var(--muted); }
+    .action-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+    .action-btn.del:hover { border-color: var(--red); color: var(--red); background: var(--red-bg); }
+    .empty-state { text-align: center; padding: 48px; color: var(--muted); }
+    .empty-state i { font-size: 36px; display: block; margin-bottom: 10px; opacity: 0.4; }
+    .empty-state p { font-size: 13px; }
+    .toast { position: fixed; bottom: 24px; right: 24px; background: #1a1a2e; color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 8px; transform: translateY(80px); opacity: 0; transition: all 0.3s; z-index: 999; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.success i { color: var(--green); }
+    .toast.error i { color: var(--red); }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <div class="sidebar">
+    <div class="sidebar-logo"><span>IMMAPA</span><small>Admin Panel</small></div>
+    <div class="nav-section">Menu</div>
+    <a href="dashboard.html" class="nav-item"><i class="ti ti-layout-dashboard"></i>Dashboard</a>
+    <a href="proker.html" class="nav-item"><i class="ti ti-calendar-event"></i>Proker</a>
+    <a href="cerita.html" class="nav-item"><i class="ti ti-book"></i>Cerita</a>
+    <a href="gallery.html" class="nav-item"><i class="ti ti-photo"></i>Galeri</a>
+    <a href="oprec.html" class="nav-item"><i class="ti ti-users"></i>Oprec</a>
+    <a href="struktur.html" class="nav-item"><i class="ti ti-sitemap"></i>Struktural</a>
+    <a href="prestasi.html" class="nav-item"><i class="ti ti-trophy"></i>Prestasi</a>
+    <div class="nav-section">Konten</div>
+    <a href="media.html" class="nav-item"><i class="ti ti-player-play"></i>Media</a>
+    <a href="katalog.html" class="nav-item active"><i class="ti ti-shopping-bag"></i>Katalog</a>
+    <a href="faq.html" class="nav-item"><i class="ti ti-help-circle"></i>FAQ</a>
+    <a href="kerjasama.html" class="nav-item"><i class="ti ti-heart-handshake"></i>Kerjasama</a>
+    <a href="contact.html" class="nav-item"><i class="ti ti-mail"></i>Contact</a>
+    <div style="flex:1"></div>
+    <div style="padding: 0 16px 20px;">
+      <button onclick="konfirmasiLogout()" style="width:100%;display:flex;align-items:center;justify-content:center;margin-top:15px;gap:8px;padding:10px 16px;background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:10px;font-size:13px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:all 0.15s;"
+        onmouseover="this.style.background='rgba(255,255,255,0.18)';this.style.borderColor='rgba(255,255,255,0.4)'"
+        onmouseout="this.style.background='rgba(255,255,255,0.1)';this.style.borderColor='rgba(255,255,255,0.2)'">
+        <i class="ti ti-logout" style="font-size:17px"></i>Logout
+      </button>
+    </div>
+  </div>
+
+  <div id="logoutModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:1000;align-items:center;justify-content:center;">
+    <div style="background:#fff;border-radius:16px;padding:28px;width:320px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.2);">
+      <div style="width:52px;height:52px;background:#FEF2F2;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+        <i class="ti ti-logout" style="font-size:24px;color:#ef4444"></i>
+      </div>
+      <div style="font-size:16px;font-weight:700;margin-bottom:8px">Yakin ingin logout?</div>
+      <div style="font-size:13px;color:#64748B;margin-bottom:24px">Kamu akan keluar dari Admin Panel IMMAPA.</div>
+      <div style="display:flex;gap:10px;">
+        <button onclick="tutupModal()" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.1);background:transparent;color:#64748B;font-size:13px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">Batal</button>
+        <a href="login.html" style="flex:1;padding:10px;border-radius:10px;background:#ef4444;color:#fff;font-size:13px;font-weight:600;text-decoration:none;display:flex;align-items:center;justify-content:center;">Ya, Logout</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Kelola Katalog</div>
+        <div class="page-sub">Produk dan merchandise IMMAPA</div>
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric-card">
+        <div class="metric-icon" style="background:#DBEAFE"><i class="ti ti-shopping-bag" style="color:#1E3A8A"></i></div>
+        <div class="metric-val" id="m-total">0</div>
+        <div class="metric-label">Total Produk</div>
+        <div class="metric-trend" style="color:var(--accent)">Semua data</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon" style="background:var(--green-bg)"><i class="ti ti-eye" style="color:var(--green)"></i></div>
+        <div class="metric-val" id="m-aktif">0</div>
+        <div class="metric-label">Ditampilkan</div>
+        <div class="metric-trend" style="color:var(--green)">Status aktif</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon" style="background:var(--red-bg)"><i class="ti ti-eye-off" style="color:var(--red)"></i></div>
+        <div class="metric-val" id="m-nonaktif">0</div>
+        <div class="metric-label">Disembunyikan</div>
+        <div class="metric-trend" style="color:var(--red)">Status nonaktif</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon" style="background:var(--amber-bg)"><i class="ti ti-coin" style="color:var(--amber)"></i></div>
+        <div class="metric-val" id="m-harga">Rp0</div>
+        <div class="metric-label">Harga Rata-rata</div>
+        <div class="metric-trend" style="color:var(--amber)">Semua produk aktif</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <div class="filter-tabs">
+          <button class="filter-tab active" onclick="filterData('semua', this)">Semua</button>
+          <button class="filter-tab" onclick="filterData('aktif', this)">Aktif</button>
+          <button class="filter-tab" onclick="filterData('nonaktif', this)">Nonaktif</button>
+        </div>
+        <div class="search-wrap">
+          <i class="ti ti-search"></i>
+          <input id="searchInput" placeholder="Cari produk..." oninput="render()">
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="view-toggle">
+          <button class="view-btn active" id="btnTable" onclick="setView('table')" title="Tampilan Tabel"><i class="ti ti-layout-list"></i></button>
+          <button class="view-btn" id="btnGrid" onclick="setView('grid')" title="Tampilan Grid"><i class="ti ti-layout-grid"></i></button>
+        </div>
+        <button class="btn-add" onclick="toggleForm()">
+          <i class="ti ti-plus"></i>
+          <span id="btnAddLabel">Tambah Produk</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="form-card" id="formCard">
+      <div class="form-card-header">
+        <div class="form-card-title">
+          <i class="ti ti-shopping-bag"></i>
+          <span id="formTitle">Tambah Produk Baru</span>
+        </div>
+        <span class="edit-badge" id="editBadge">Mode Edit</span>
+      </div>
+      <div class="form-card-body">
+        <div class="form-grid">
+          <div class="field">
+            <label>Nama Produk</label>
+            <input id="nama_produk" placeholder="Contoh: Kaos IMMAPA">
+          </div>
+          <div class="field">
+            <label>Harga</label>
+            <div class="harga-wrap">
+              <span class="prefix">Rp</span>
+              <input id="harga_produk" type="number" min="0" placeholder="50000">
+            </div>
+          </div>
+
+          <!-- ✅ FILE UPLOAD (bukan URL) -->
+          <div class="field form-full">
+            <label>Gambar Produk</label>
+            <input type="file" id="fotoFile" accept="image/*" onchange="previewUpload(this)">
+            <input type="hidden" id="gambar_produk">
+            <div class="img-preview-wrap">
+              <img id="imgPreview" class="img-preview" src="" alt="preview" onerror="this.classList.remove('show')">
+            </div>
+          </div>
+
+          <div class="field form-full">
+            <label>Deskripsi Produk</label>
+            <textarea id="deskripsi_produk" placeholder="Deskripsi singkat produk..."></textarea>
+          </div>
+          <div class="field">
+            <label>Status</label>
+            <select id="isAktif">
+              <option value="true">Aktif (Tampilkan)</option>
+              <option value="false">Nonaktif (Sembunyikan)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-save" onclick="saveData()">
+            <i class="ti ti-device-floppy"></i>
+            <span id="saveBtnLabel">Simpan Produk</span>
+          </button>
+          <button class="btn-cancel" onclick="cancelEdit()">Batal</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLE VIEW -->
+    <div class="table-view" id="tableView">
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:40px;text-align:center">#</th>
+              <th style="width:60px"></th>
+              <th>Nama Produk</th>
+              <th>Harga</th>
+              <th>Status</th>
+              <th style="width:90px">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tableData"></tbody>
+        </table>
+        <div class="empty-state" id="emptyState" style="display:none">
+          <i class="ti ti-shopping-cart-off"></i>
+          <p>Belum ada produk dalam katalog</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRID VIEW -->
+    <div class="grid-view" id="gridView"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <i class="ti ti-check" id="toastIcon"></i>
+  <span id="toastMsg">Berhasil!</span>
+</div>
+
+<script>
+  function konfirmasiLogout() { document.getElementById('logoutModal').style.display = 'flex'; }
+  function tutupModal() { document.getElementById('logoutModal').style.display = 'none'; }
+  document.getElementById('logoutModal').addEventListener('click', function(e) { if (e.target === this) tutupModal(); });
+</script>
+
+<script type="module" src="../assets/js/katalog.js"></script>
+</body>
+</html>

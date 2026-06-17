@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Keanggotaan – IMMAPA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:       #F5A623;
+      --gold-dim:   rgba(245,166,35,.14);
+      --gold-line:  rgba(245,166,35,.30);
+      --bg:         #0c0c0f;
+      --bg2:        #111116;
+      --card:       rgba(255,255,255,.04);
+      --card-b:     rgba(255,255,255,.08);
+      --text:       #ffffff;
+      --text-2:     rgba(255,255,255,.65);
+      --text-3:     rgba(255,255,255,.40);
+      --blur:       blur(18px);
+      --radius:     18px;
+      --navbar-bg:  rgba(12,12,15,.88);
+      --navbar-b:   rgba(255,255,255,.07);
+      --nav-link:   rgba(255,255,255,.68);
+    }
+    [data-theme="light"] {
+      --bg:         #f5f5f7;
+      --bg2:        #ffffff;
+      --card:       rgba(0,0,0,.03);
+      --card-b:     rgba(0,0,0,.08);
+      --text:       #111114;
+      --text-2:     rgba(0,0,0,.60);
+      --text-3:     rgba(0,0,0,.35);
+      --navbar-bg:  rgba(245,245,247,.92);
+      --navbar-b:   rgba(0,0,0,.08);
+      --nav-link:   rgba(0,0,0,.60);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family:'Poppins',sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; transition:background .3s,color .3s; }
+
+    /* ══ NAVBAR ══ */
+    .navbar {
+      position:fixed; top:0; left:0; width:100%; z-index:300;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 52px;
+      background:var(--navbar-bg); backdrop-filter:var(--blur);
+      border-bottom:1px solid var(--navbar-b);
+      transition:background .3s, padding .25s;
+      animation:fadeDown .5s ease both;
+    }
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:translateY(0);} }
+    .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+    .nav-logo-img { width:40px; height:40px; border-radius:50%; object-fit:cover; }
+    .nav-logo-name { font-weight:800; font-size:16px; letter-spacing:.06em; color:var(--gold); }
+    .nav-links { display:flex; gap:28px; list-style:none; }
+    .nav-links a { text-decoration:none; font-size:13.5px; font-weight:500; color:var(--nav-link); position:relative; transition:color .2s; }
+    .nav-links a:hover, .nav-links a.active { color:var(--gold); font-weight:600; }
+    .nav-links a.active::after { content:''; position:absolute; bottom:-4px; left:0; width:100%; height:2px; background:var(--gold); border-radius:2px; }
+    /* Oprec badge in navbar */
+    .nav-links .oprec-badge {
+      display:flex; align-items:center; gap:6px;
+      background:rgba(245,166,35,.12); border:1px solid rgba(245,166,35,.30);
+      border-radius:100px; padding:3px 12px 3px 8px;
+      font-size:12.5px; font-weight:700; color:var(--gold);
+      animation:pulse-badge 2s ease infinite;
+    }
+    .oprec-badge .dot { width:7px; height:7px; border-radius:50%; background:var(--gold); animation:dot-blink 1.4s ease infinite; }
+    @keyframes dot-blink { 0%,100%{opacity:1;} 50%{opacity:.3;} }
+    @keyframes pulse-badge { 0%,100%{box-shadow:0 0 0 0 rgba(245,166,35,.0);} 50%{box-shadow:0 0 0 6px rgba(245,166,35,.0);} }
+
+    .nav-right { display:flex; align-items:center; gap:10px; }
+    .theme-btn {
+      width:36px; height:36px; border-radius:50%;
+      border:1.5px solid var(--navbar-b); background:transparent;
+      cursor:pointer; display:flex; align-items:center; justify-content:center;
+      color:var(--text); transition:border-color .2s, transform .25s; position:relative;
+    }
+    .theme-btn:hover { border-color:var(--gold); transform:rotate(18deg); }
+    .t-icon { position:absolute; transition:opacity .22s, transform .22s; display:flex; }
+    [data-theme="dark"]  .t-sun  { opacity:1; transform:scale(1); }
+    [data-theme="dark"]  .t-moon { opacity:0; transform:scale(.3); }
+    [data-theme="light"] .t-sun  { opacity:0; transform:scale(.3); }
+    [data-theme="light"] .t-moon { opacity:1; transform:scale(1); }
+    .btn-join { background:var(--gold); color:#000; font-weight:700; font-size:13px; padding:8px 20px; border-radius:100px; border:none; cursor:pointer; font-family:'Poppins',sans-serif; transition:transform .2s,box-shadow .2s; }
+    .btn-join:hover { transform:scale(1.04); box-shadow:0 6px 18px rgba(245,166,35,.4); }
+
+    /* ══════════════════════════════════
+       OPREC OPEN STATE
+    ══════════════════════════════════ */
+    .join-hero {
+      min-height:340px; display:flex; align-items:flex-end;
+      padding:100px 52px 56px; position:relative; overflow:hidden;
+      background:linear-gradient(160deg,#0c0c0f 40%,#1a1408 100%);
+      transition: background .3s;
+    }
+    [data-theme="light"] .join-hero { background: linear-gradient(160deg, #1a1410 35%, #2a1e08 100%); }
+    .join-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 60% 60% at 70% 50%,rgba(245,166,35,.15),transparent 70%); pointer-events:none; }
+    .hero-geo { position:absolute; top:0; right:0; width:520px; height:100%; background:repeating-linear-gradient(60deg,transparent,transparent 48px,rgba(245,166,35,.04) 48px,rgba(245,166,35,.04) 49px),repeating-linear-gradient(-60deg,transparent,transparent 48px,rgba(245,166,35,.04) 48px,rgba(245,166,35,.04) 49px); pointer-events:none; opacity:.8; }
+    .join-hero-content { position:relative; z-index:2; max-width:1120px; width:100%; margin:0 auto; }
+    .join-hero-sup { font-size:11px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); margin-bottom:12px; display:flex; align-items:center; gap:10px; opacity:0; animation:fadeUp .5s .3s both; }
+    .join-hero-sup::before { content:''; width:28px; height:2px; background:var(--gold); border-radius:2px; }
+    .join-hero-title { font-size:clamp(36px,5vw,68px); font-weight:900; line-height:1.04; letter-spacing:-.02em; color:#ffffff; opacity:0; animation:fadeUp .55s .4s both; }
+    .join-hero-title em { color:var(--gold); font-style:normal; }
+    .join-hero-sub { font-size:15px; font-style:italic; color:rgba(255,255,255,0.60); margin-top:10px; opacity:0; animation:fadeUp .5s .52s both; }
+    .hero-status-pill { display:inline-flex; align-items:center; gap:8px; background:rgba(52,199,89,.12); border:1px solid rgba(52,199,89,.30); border-radius:100px; padding:6px 14px; font-size:12px; font-weight:700; color:#34c759; margin-bottom:20px; opacity:0; animation:fadeUp .5s .2s both; }
+    .hero-status-pill .pulse { width:8px; height:8px; border-radius:50%; background:#34c759; animation:dot-blink 1.4s ease infinite; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);} }
+
+    /* ══ BODY LAYOUT ══ */
+    .join-body { max-width:1120px; margin:0 auto; padding:64px 52px 80px; display:grid; grid-template-columns:1fr 300px; gap:36px; align-items:start; }
+    .join-main { display:flex; flex-direction:column; gap:28px; }
+    .join-side { display:flex; flex-direction:column; gap:20px; }
+
+    /* ══ CARD ══ */
+    .card { background:var(--card); border:1px solid var(--card-b); border-radius:var(--radius); padding:32px; opacity:0; transform:translateY(20px); transition:opacity .55s,transform .55s,background .3s,border-color .3s; }
+    .card.vis { opacity:1; transform:translateY(0); }
+    .card-label { font-size:10.5px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+    .card-label::before { content:''; width:18px; height:2px; background:var(--gold); border-radius:2px; flex-shrink:0; }
+    .card-title { font-size:clamp(18px,2.2vw,24px); font-weight:800; line-height:1.15; color:var(--text); margin-bottom:8px; }
+    .card-desc { font-size:13.5px; color:var(--text-2); line-height:1.75; }
+
+    /* Info rows */
+    .info-block { display:flex; flex-direction:column; gap:0; margin-top:20px; }
+    .info-block-row { display:flex; align-items:flex-start; gap:14px; padding:16px 0; border-bottom:1px solid var(--card-b); }
+    .info-block-row:first-child { padding-top:0; }
+    .info-block-row:last-child { border-bottom:none; padding-bottom:0; }
+    .info-ico { width:38px; height:38px; border-radius:10px; flex-shrink:0; display:flex; align-items:center; justify-content:center; background:rgba(245,166,35,.12); border:1px solid rgba(245,166,35,.20); color:var(--gold); margin-top:1px; }
+    .info-block-body {}
+    .info-block-label { font-size:10.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--text-3); margin-bottom:6px; }
+    .info-block-value { font-size:13.5px; font-weight:600; color:var(--text); line-height:1.65; }
+    .info-block-value.link-style { color:var(--gold); text-decoration:none; display:flex; align-items:center; gap:6px; }
+    .info-block-value.link-style:hover { text-decoration:underline; }
+    .info-block-value p { margin-bottom:4px; }
+
+    /* Dokumen tags */
+    .doc-tags { display:flex; flex-wrap:wrap; gap:8px; }
+    .doc-tag { display:inline-flex; align-items:center; gap:6px; background:rgba(245,166,35,.10); border:1px solid rgba(245,166,35,.22); border-radius:8px; padding:6px 12px; font-size:12px; font-weight:600; color:var(--gold); }
+
+    /* Alur pendaftaran */
+    .alur-list { display:flex; flex-direction:column; gap:0; margin-top:4px; }
+    .alur-step { display:flex; align-items:flex-start; gap:16px; position:relative; padding-bottom:24px; }
+    .alur-step:last-child { padding-bottom:0; }
+    .alur-step:last-child .alur-line { display:none; }
+    .alur-left { display:flex; flex-direction:column; align-items:center; }
+    .alur-num { width:36px; height:36px; border-radius:50%; background:rgba(245,166,35,.15); border:2px solid rgba(245,166,35,.40); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:800; color:var(--gold); flex-shrink:0; }
+    .alur-line { width:2px; flex:1; background:linear-gradient(180deg,rgba(245,166,35,.30),rgba(245,166,35,.05)); margin-top:6px; min-height:28px; }
+    .alur-body { padding-top:5px; }
+    .alur-step-title { font-size:14px; font-weight:700; color:var(--text); margin-bottom:4px; }
+    .alur-step-desc { font-size:12.5px; color:var(--text-2); line-height:1.65; }
+
+    /* CTA button */
+    .btn-gold { display:inline-flex; align-items:center; gap:8px; background:var(--gold); color:#000; font-weight:700; font-size:14px; padding:14px 32px; border-radius:100px; border:none; cursor:pointer; font-family:'Poppins',sans-serif; transition:transform .2s,box-shadow .2s; text-decoration:none; }
+    .btn-gold:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(245,166,35,.45); }
+    .btn-ghost { display:inline-flex; align-items:center; gap:8px; background:transparent; color:var(--text); border:1.5px solid var(--card-b); font-weight:600; font-size:14px; padding:13px 28px; border-radius:100px; cursor:pointer; font-family:'Poppins',sans-serif; transition:border-color .2s,color .2s,transform .2s; }
+    .btn-ghost:hover { border-color:var(--gold); color:var(--gold); transform:translateY(-2px); }
+
+    /* ══ SIDEBAR ══ */
+    .side-card { background:var(--card); border:1px solid var(--card-b); border-radius:var(--radius); padding:22px; opacity:0; transform:translateX(20px); transition:opacity .55s,transform .55s,background .3s; }
+    .side-card.vis { opacity:1; transform:translateX(0); }
+    .side-label { font-size:10.5px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+    .side-label::before { content:''; width:14px; height:2px; background:var(--gold); border-radius:2px; }
+    .side-text { font-size:13px; line-height:1.75; color:var(--text-2); }
+
+    /* Contact rows */
+    .kontak-rows { display:flex; flex-direction:column; gap:8px; }
+    .kontak-item { display:flex; align-items:center; gap:10px; padding:9px 11px; border-radius:10px; background:rgba(255,255,255,.03); border:1px solid var(--card-b); text-decoration:none; transition:border-color .2s,background .2s; }
+    .kontak-item:hover { border-color:var(--gold-line); background:var(--gold-dim); }
+    .kontak-ico { width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:#fff; }
+    .kontak-ico.ig  { background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045); }
+    .kontak-ico.wa  { background:#25d366; }
+    .kontak-ico.em  { background:rgba(100,160,255,.25); color:#80c0ff; }
+    .kontak-text    { font-size:12px; font-weight:600; color:var(--text-2); }
+    .kontak-handle  { font-size:11px; color:var(--text-3); margin-top:1px; }
+
+    /* Deadline card */
+    .deadline-card { background:rgba(245,166,35,.06); border:1px solid rgba(245,166,35,.25); border-radius:var(--radius); padding:20px; text-align:center; }
+    .deadline-label { font-size:10.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+    .deadline-date { font-size:22px; font-weight:800; color:var(--text); margin-bottom:4px; }
+    .deadline-sub { font-size:12px; color:var(--text-3); }
+
+    /* ══════════════════════════════════
+       CLOSED STATE
+    ══════════════════════════════════ */
+    .closed-page {
+      min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      padding:120px 52px 80px; text-align:center; position:relative; overflow:hidden;
+    }
+    .closed-page::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 50% 40% at 50% 50%,rgba(245,166,35,.05),transparent 70%); pointer-events:none; }
+    .closed-geo { position:absolute; inset:0; background:repeating-linear-gradient(45deg,transparent,transparent 60px,rgba(245,166,35,.02) 60px,rgba(245,166,35,.02) 61px); pointer-events:none; }
+    .closed-icon { width:100px; height:100px; border-radius:50%; background:rgba(245,166,35,.08); border:2px solid rgba(245,166,35,.20); display:flex; align-items:center; justify-content:center; color:var(--gold); margin:0 auto 28px; opacity:0; animation:fadeUp .6s .2s both; }
+    .closed-sup { font-size:11px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); margin-bottom:16px; display:flex; align-items:center; justify-content:center; gap:10px; opacity:0; animation:fadeUp .5s .3s both; }
+    .closed-sup::before, .closed-sup::after { content:''; width:24px; height:2px; background:var(--gold); border-radius:2px; }
+    .closed-title { font-size:clamp(32px,5vw,60px); font-weight:900; line-height:1.08; color:var(--text); margin-bottom:16px; opacity:0; animation:fadeUp .55s .4s both; }
+    .closed-title em { color:var(--gold); font-style:normal; }
+    .closed-sub { font-size:16px; color:var(--text-2); max-width:480px; line-height:1.75; margin:0 auto 36px; opacity:0; animation:fadeUp .5s .5s both; }
+    .closed-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; opacity:0; animation:fadeUp .5s .6s both; }
+    .closed-notif { margin-top:52px; opacity:0; animation:fadeUp .5s .7s both; }
+    .notif-box { display:inline-flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--card-b); border-radius:100px; padding:12px 24px; font-size:13px; color:var(--text-2); }
+    .notif-box svg { flex-shrink:0; color:var(--gold); }
+
+    /* ══ CTA SECTION ══ */
+    .cta-section {
+      padding:80px 52px; text-align:center; position:relative; overflow:hidden;
+      background:var(--bg); border-top:1px solid var(--card-b);
+      transition:background .3s, border-color .3s;
+    }
+    .cta-section::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 50% 70% at 50% 50%,rgba(245,166,35,.07),transparent 68%); pointer-events:none; }
+    .cta-box { position:relative; z-index:2; max-width:540px; margin:0 auto; }
+    .cta-title { font-size:clamp(28px,4.5vw,48px); font-weight:900; line-height:1.1; color:var(--text); margin-bottom:14px; opacity:0; transform:translateY(18px); transition:opacity .55s,transform .55s; }
+    .cta-title.vis { opacity:1; transform:translateY(0); }
+    .cta-title span { color:var(--gold); }
+    .cta-sub { font-size:15px; color:var(--text-2); line-height:1.75; margin-bottom:36px; opacity:0; transform:translateY(14px); transition:opacity .55s .1s,transform .55s .1s; }
+    .cta-sub.vis { opacity:1; transform:translateY(0); }
+    .cta-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; opacity:0; transform:translateY(12px); transition:opacity .55s .2s,transform .55s .2s; }
+    .cta-btns.vis { opacity:1; transform:translateY(0); }
+
+    /* ══ FOOTER ══ */
+    .footer { background:#080809; border-top:1px solid rgba(255,255,255,0.07); padding:72px 52px 0; transition:background .3s; }
+    [data-theme="light"] .footer { background:#f4f4f6; border-top-color:rgba(0,0,0,0.08); }
+    .footer-inner { max-width:1120px; margin:0 auto; display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:48px; padding-bottom:56px; border-bottom:1px solid rgba(255,255,255,0.07); }
+    [data-theme="light"] .footer-inner { border-bottom-color:rgba(0,0,0,0.08); }
+    .footer-logo { display:flex; align-items:center; gap:10px; margin-bottom:20px; }
+    .footer-logo img { width:40px; height:40px; border-radius:50%; object-fit:cover; }
+    .footer-logo span { font-size:18px; font-weight:800; color:var(--gold); letter-spacing:.06em; }
+    .footer-addr { font-size:13px; line-height:1.9; color:rgba(255,255,255,.38); }
+    [data-theme="light"] .footer-addr { color:rgba(0,0,0,.40); }
+    .footer-col-title { font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:20px; }
+    .footer-links { list-style:none; display:flex; flex-direction:column; gap:10px; }
+    .footer-links li { display:flex; align-items:center; gap:8px; font-size:13px; color:rgba(255,255,255,.52); transition:color .2s; }
+    [data-theme="light"] .footer-links li { color:rgba(0,0,0,.45); }
+    .footer-links a { text-decoration:none; font-size:13px; color:rgba(255,255,255,.52); transition:color .2s; }
+    [data-theme="light"] .footer-links a { color:rgba(0,0,0,.45); }
+    .footer-links a:hover { color:var(--gold); }
+    .footer-socials { display:flex; flex-wrap:wrap; gap:10px; margin-top:4px; }
+    .social-btn { width:40px; height:40px; border-radius:10px; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.04); display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.55); text-decoration:none; transition:background .2s,border-color .2s,color .2s,transform .2s; }
+    [data-theme="light"] .social-btn { border-color:rgba(0,0,0,0.12); background:rgba(0,0,0,0.04); color:rgba(0,0,0,.50); }
+    .social-btn:hover { background:rgba(245,166,35,.15); border-color:rgba(245,166,35,.40); color:var(--gold); transform:translateY(-2px); }
+    .footer-bottom { max-width:1120px; margin:0 auto; padding:22px 0; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    .footer-bottom p { font-size:13px; color:rgba(255,255,255,.28); }
+    [data-theme="light"] .footer-bottom p { color:rgba(0,0,0,.30); }
+    .footer-bottom-right { display:flex; gap:20px; }
+    .footer-bottom-right a { font-size:12px; text-decoration:none; color:rgba(255,255,255,.28); transition:color .2s; }
+    [data-theme="light"] .footer-bottom-right a { color:rgba(0,0,0,.30); }
+    .footer-bottom-right a:hover { color:var(--gold); }
+
+    /* ══ RESPONSIVE ══ */
+    @media(max-width:960px){
+      .navbar { padding:12px 18px; }
+      .nav-links { display:none; }
+      .join-hero { padding:80px 18px 44px; }
+      .join-body { grid-template-columns:1fr; padding:40px 18px 64px; }
+      .cta-section { padding:60px 18px; }
+      .footer { padding:48px 18px 0; }
+      .footer-inner { grid-template-columns:1fr 1fr; gap:32px; }
+      .footer-bottom { justify-content:center; text-align:center; }
+      .closed-page { padding:100px 24px 60px; }
+    }
+    @media(max-width:520px){
+      .footer-inner { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="assets/img/logo-immapa.png" alt="IMMAPA" class="nav-logo-img" onerror="this.style.display='none'"/>
+    <span class="nav-logo-name">IMMAPA</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="program.html">Program</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="benefits.html">Benefits</a></li>
+    <li><a href="catalog.html">Catalog</a></li>
+    <!-- Oprec link — hanya muncul saat isOprec = true -->
+    <li id="navOprec" style="display:none">
+      <a href="join.html" class="active oprec-badge">
+        <span class="dot"></span> Oprec Buka!
+      </a>
+    </li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle tema">
+      <span class="t-icon t-sun">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </span>
+      <span class="t-icon t-moon">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </span>
+    </button>
+    <button class="btn-join" onclick="handleJoinBtn()">Join Us</button>
+  </div>
+</nav>
+
+<!-- ══ OPEN STATE ══ -->
+<div id="openState" style="display:none">
+
+  <section class="join-hero">
+    <div class="hero-geo"></div>
+    <div class="join-hero-content">
+      <div class="hero-status-pill"><span class="pulse"></span> Oprec Sedang Dibuka</div>
+      <p class="join-hero-sup">Keanggotaan</p>
+      <h1 class="join-hero-title">Bergabung Bersama <em>IMMAPA</em></h1>
+      <p class="join-hero-sub">Isi formulir di bawah ini atau hubungi kami langsung. Kami dengan senang hati menyambut kamu sebagai keluarga baru.</p>
+    </div>
+  </section>
+
+  <div class="join-body">
+    <!-- MAIN -->
+    <div class="join-main">
+
+      <!-- Link Pendaftaran -->
+      <div class="card" data-anim>
+        <p class="card-label">Info Pendaftaran</p>
+        <h2 class="card-title">Informasi Oprec</h2>
+        <p class="card-desc">Berikut adalah informasi lengkap mengenai open rekrutmen IMMAPA periode ini. Pastikan kamu memenuhi semua syarat sebelum mendaftar.</p>
+
+        <div class="info-block">
+          <div class="info-block-row">
+            <div class="info-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </div>
+            <div class="info-block-body">
+              <div class="info-block-label">Link Pendaftaran</div>
+              <a id="linkPendaftaran" href="#" target="_blank" class="info-block-value link-style">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                <span id="linkText">https://form.com</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="info-block-row">
+            <div class="info-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <div class="info-block-body">
+              <div class="info-block-label">Syarat Umum</div>
+              <div class="info-block-value" id="syaratUmum">Mahasiswa aktif Universitas Telkom</div>
+            </div>
+          </div>
+
+          <div class="info-block-row">
+            <div class="info-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="info-block-body">
+              <div class="info-block-label">Dokumen yang Diperlukan</div>
+              <div class="doc-tags" id="dokumenList">
+                <!-- populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:28px; display:flex; gap:12px; flex-wrap:wrap;">
+          <a id="daftarBtn" href="#" target="_blank" class="btn-gold">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Daftar Sekarang
+          </a>
+          <button id='ctaContact' class="btn-ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Hubungi Kami
+          </button>
+        </div>
+      </div>
+
+      <!-- Alur Pendaftaran -->
+      <div class="card" data-anim style="transition-delay:.08s">
+        <p class="card-label">Alur Pendaftaran</p>
+        <h2 class="card-title">Tahapan Seleksi</h2>
+        <div class="alur-list" id="alurList" style="margin-top:24px;">
+          <!-- populated by JS -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="join-side">
+      <div class="side-card deadline-card" data-anim-side>
+        <div class="deadline-label">Batas Pendaftaran</div>
+        <div class="deadline-date" id="deadlineDate">31 Desember 2024</div>
+        <div class="deadline-sub">Jangan sampai terlewat!</div>
+      </div>
+
+      <div class="side-card" data-anim-side style="transition-delay:.08s">
+        <p class="side-label">Ayo Ngobrol!</p>
+        <div class="kontak-rows">
+           <!-- Instagram -->
+          <a href="#" target="_blank" class="kontak-item" aria-label="Instagram">
+            <div class="kontak-ico ig">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </div>
+            <div>
+              <div class="kontak-text">Instagram</div>
+              <div class="kontak-handle instagram-handle">@immapa_tu</div>
+            </div>
+          </a>
+          <!-- WhatsApp -->
+          <a href="#" target="_blank" class="kontak-item btn-wa-contact">
+            <div class="kontak-ico wa">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/>
+              </svg>
+            </div>
+            <div>
+              <div class="kontak-text">WhatsApp</div>
+              <div class="kontak-handle footer-wa">+62 819-XXXX-XXXX</div>
+            </div>
+          </a>
+
+          <!-- Email -->
+          <a href="#" class="kontak-item email-link">
+            <div class="kontak-ico em">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+            </div>
+            <div>
+              <div class="kontak-text">Email</div>
+              <div class="kontak-handle footer-email">immapa@telkomuniversity.ac.id</div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+      <div class="side-card" data-anim-side style="transition-delay:.16s">
+        <p class="side-label">Follow Us</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="TikTok">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.88a8.16 8.16 0 0 0 4.77 1.52V7.01a4.85 4.85 0 0 1-1-.32z"/></svg>
+          </a>
+          <a href="https://open.spotify.com/show/39D2P32PJJdoIJsWl0hpWr" target="_blank" class="social-btn" aria-label="Spotify">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /openState -->
+
+<!-- ══ CLOSED STATE ══ -->
+<div id="closedState" style="display:none">
+  <div class="closed-page">
+    <div class="closed-geo"></div>
+    <div class="closed-icon">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    </div>
+    <p class="closed-sup">Keanggotaan</p>
+    <h1 class="closed-title">Maaf, Oprec<br>Sedang <em>Tidak Buka</em></h1>
+    <p class="closed-sub">Open rekrutmen IMMAPA saat ini sedang ditutup. Ikuti media sosial kami untuk mendapatkan informasi pembukaan berikutnya.</p>
+    <div class="closed-btns">
+      <a href="about.html" class="btn-gold">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Tentang IMMAPA
+      </a>
+      <a href="index.html" class="btn-ghost">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        Kembali ke Home
+      </a>
+    </div>
+    <div class="closed-notif">
+      <div class="notif-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        Pantau Instagram <strong style="color:var(--gold);margin:0 4px;">@immapa.telkom</strong> untuk info oprec selanjutnya
+      </div>
+    </div>
+  </div>
+</div><!-- /closedState -->
+
+<!-- ══ CTA ══ -->
+<section class="cta-section" id="ctaSection" style="display:none">
+  <div class="cta-box">
+    <h2 class="cta-title" data-anim-cta>Tertarik <span>Bergabung?</span></h2>
+    <p class="cta-sub" data-anim-cta>Daftarkan dirimu sekarang dan jadilah bagian dari keluarga besar IMMAPA.</p>
+    <div class="cta-btns" data-anim-cta>
+      <a id="ctaDaftarBtn" href="#" target="_blank" class="btn-gold">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+        Daftar Sekarang
+      </a>
+      <button id='ctaContact' class="btn-ghost">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Hubungi Kami
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="assets/img/logo-immapa.png" alt="IMMAPA" onerror="this.style.display='none'" />
+          <span>IMMAPA</span>
+        </div>
+        <p class="footer-addr">
+          Universitas Telkom<br>
+          Jl. Telekomunikasi No. 1<br>
+          Bandung, Jawa Barat
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-title">Reach Us</p>
+        <ul class="footer-links">
+          <li>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <span class="footer-email">immapa@telkomuniversity.ac.id</span>
+          </li>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.06 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span class="footer-wa">+62 819-XXXX-XXXX</span>
+          </li>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            Telkom University, Bandung
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-title">Menu</p>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="program.html">Program</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="benefits.html">Benefits</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-title">Connect With Us</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
+              <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" />
+            </svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Spotify">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="TikTok">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.88a8.16 8.16 0 0 0 4.77 1.52V7.01a4.85 4.85 0 0 1-1-.32z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© Copyright 2026 IMMAPA · Ikatan Mahasiswa Maluku, Papua &amp; NTT</p>
+      <div class="footer-bottom-right">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+      </div>
+    </div>
+  </footer>
+
+<script type="module">
+  import { initCommon, loadContact, loadOprec } from "./assets/js/user.js";
+
+  initCommon();
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vis"); obs.unobserve(e.target); } });
+  }, { threshold: 0.10 });
+  document.querySelectorAll("[data-anim],[data-anim-side],[data-anim-cta]").forEach(el => obs.observe(el));
+
+  loadOprec();
+  loadContact();
+</script>
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Contact | IMMAPA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --accent: #1E3A8A;
+      --accent-light: #EFF6FF;
+      --accent-mid: #3B82F6;
+      --surface: #fff;
+      --bg: #F0F4FF;
+      --border: rgba(0,0,0,0.08);
+      --text: #0F172A;
+      --muted: #64748B;
+      --green: #10b981;
+      --green-bg: #ECFDF5;
+      --red: #ef4444;
+      --red-bg: #FEF2F2;
+      --amber: #f59e0b;
+      --amber-bg: #FFFBEB;
+      /* Platform colors */
+      --wa:   #25D366; --wa-bg:   #F0FDF4;
+      --ig:   #E1306C; --ig-bg:   #FFF0F5;
+      --yt:   #FF0000; --yt-bg:   #FFF0F0;
+      --tk:   #000000; --tk-bg:   #F8F8F8;
+      --sp:   #1DB954; --sp-bg:   #F0FFF6;
+      --ln:   #00B900; --ln-bg:   #F0FFF0;
+      --mail: #3B82F6; --mail-bg: #EFF6FF;
+    }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .layout { display: flex; min-height: 100vh; }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar { width: 220px; background: #1A1953; padding: 20px 0; display: flex; flex-direction: column; gap: 2px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; }
+    .sidebar-logo { padding: 0 20px 16px; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 8px; }
+    .sidebar-logo span { font-size: 20px; font-weight: 700; color: #fff; letter-spacing: -0.5px; }
+    .sidebar-logo small { display: block; font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+    .nav-section { padding: 8px 20px 6px; font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 20px; color: rgba(255,255,255,0.7); font-size: 13px; font-weight: 500; text-decoration: none; transition: all 0.15s; }
+    .nav-item i { font-size: 18px; flex-shrink: 0; }
+    .nav-item:hover { background: rgba(255,255,255,0.07); color: #fff; }
+    .nav-item.active { background: rgba(59,130,246,0.2); color: #93C5FD; font-weight: 600; border-right: 3px solid #3B82F6; }
+
+    /* ===== MAIN ===== */
+    .main { flex: 1; padding: 28px; overflow: auto; }
+    .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .page-title { font-size: 22px; font-weight: 700; }
+    .page-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+    /* ===== METRICS ===== */
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
+    .metric-card { background: var(--surface); border-radius: 14px; padding: 18px; border: 1px solid var(--border); }
+    .metric-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .metric-icon i { font-size: 20px; }
+    .metric-val { font-size: 26px; font-weight: 700; line-height: 1; }
+    .metric-label { font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 4px; }
+    .metric-trend { font-size: 11px; font-weight: 600; margin-top: 6px; }
+
+    /* ===== CONTACT PREVIEW CARD ===== */
+    .contact-preview {
+      background: var(--surface);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .contact-preview-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .contact-preview-header i { color: var(--accent); font-size: 18px; }
+    .contact-preview-header span { font-size: 14px; font-weight: 600; }
+    .contact-preview-body { padding: 20px; }
+
+    /* Profile header inside preview */
+    .cp-profile {
+      display: flex; align-items: center; gap: 16px;
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .cp-avatar {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .cp-avatar i { font-size: 26px; color: #fff; }
+    .cp-name { font-size: 16px; font-weight: 700; color: #fff; }
+    .cp-sub  { font-size: 12px; color: rgba(255,255,255,0.75); margin-top: 2px; }
+
+    /* Social chips */
+    .social-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .social-chip {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 12px; font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s;
+      color: var(--text);
+    }
+    .social-chip i { font-size: 18px; }
+    .social-chip:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .social-chip.empty { opacity: 0.35; cursor: default; pointer-events: none; }
+
+    .chip-wa   { background: var(--wa-bg);   border-color: rgba(37,211,102,0.3);  }
+    .chip-ig   { background: var(--ig-bg);   border-color: rgba(225,48,108,0.3);  }
+    .chip-yt   { background: var(--yt-bg);   border-color: rgba(255,0,0,0.3);     }
+    .chip-tk   { background: var(--tk-bg);   border-color: rgba(0,0,0,0.1);       }
+    .chip-sp   { background: var(--sp-bg);   border-color: rgba(29,185,84,0.3);   }
+    .chip-ln   { background: var(--ln-bg);   border-color: rgba(0,185,0,0.3);     }
+    .chip-mail { background: var(--mail-bg); border-color: rgba(59,130,246,0.3);  }
+
+    /* ===== FORM CARD ===== */
+    .form-card { background: var(--surface); border-radius: 16px; border: 1px solid var(--border); margin-bottom: 24px; }
+    .form-card-header { padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .form-card-title { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .form-card-title i { color: var(--accent); }
+    .form-card-body { padding: 24px; }
+
+    .form-section-label {
+      font-size: 11px; font-weight: 700; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: 16px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .form-section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .form-section-label:not(:first-child) { margin-top: 24px; }
+
+    .form-grid   { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+    .form-full   { grid-column: 1 / -1; }
+
+    .field label {
+      font-size: 11px; font-weight: 600; color: var(--muted);
+      display: flex; align-items: center; gap: 6px;
+      margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .field label i { font-size: 15px; }
+
+    .input-wrap { position: relative; }
+    .input-wrap .input-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: 17px; pointer-events: none; }
+    .input-wrap input {
+      width: 100%; padding: 10px 12px 10px 36px;
+      border: 1px solid var(--border); border-radius: 10px;
+      font-size: 13px; font-family: inherit;
+      background: var(--bg); color: var(--text);
+      outline: none; transition: border 0.15s;
+    }
+    .input-wrap input:focus { border-color: var(--accent-mid); }
+    .input-wrap input.plain { padding-left: 12px; }
+    .field .hint { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    /* Required badge */
+    .req { color: var(--red); font-size: 10px; }
+
+    .btn-save {
+      background: var(--accent); color: #fff; border: none;
+      padding: 10px 28px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      font-family: inherit; transition: opacity 0.15s;
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 24px;
+    }
+    .btn-save:hover { opacity: 0.85; }
+
+    .save-status-badge {
+      background: var(--amber-bg); color: var(--amber);
+      font-size: 11px; font-weight: 600;
+      padding: 3px 10px; border-radius: 20px;
+      display: none;
+    }
+
+    /* ===== INFO BANNER ===== */
+    .info-banner {
+      background: var(--accent-light); border: 1px solid #BFDBFE;
+      border-radius: 12px; padding: 14px 18px;
+      display: flex; align-items: flex-start; gap: 12px;
+      margin-bottom: 24px;
+    }
+    .info-banner i { font-size: 20px; color: var(--accent-mid); flex-shrink: 0; margin-top: 1px; }
+    .info-banner-text { font-size: 12px; color: var(--accent); line-height: 1.6; }
+    .info-banner-text strong { font-weight: 700; }
+
+    /* ===== TOAST ===== */
+    .toast { position: fixed; bottom: 24px; right: 24px; background: #1a1a2e; color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 8px; transform: translateY(80px); opacity: 0; transition: all 0.3s; z-index: 999; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.success i { color: var(--green); }
+    .toast.error i { color: var(--red); }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <span>IMMAPA</span>
+      <small>Admin Panel</small>
+    </div>
+    <div class="nav-section">Menu</div>
+    <a href="dashboard.html" class="nav-item"><i class="ti ti-layout-dashboard"></i>Dashboard</a>
+    <a href="proker.html" class="nav-item"><i class="ti ti-calendar-event"></i>Proker</a>
+    <a href="cerita.html" class="nav-item"><i class="ti ti-book"></i>Cerita</a>
+    <a href="gallery.html" class="nav-item"><i class="ti ti-photo"></i>Galeri</a>
+    <a href="oprec.html" class="nav-item"><i class="ti ti-users"></i>Oprec</a>
+    <a href="struktur.html" class="nav-item"><i class="ti ti-sitemap"></i>Struktural</a>
+    <a href="prestasi.html" class="nav-item"><i class="ti ti-trophy"></i>Prestasi</a>
+    <div class="nav-section">Konten</div>
+    <a href="media.html" class="nav-item"><i class="ti ti-player-play"></i>Media</a>
+    <a href="katalog.html" class="nav-item"><i class="ti ti-shopping-bag"></i>Katalog</a>
+    <a href="faq.html" class="nav-item"><i class="ti ti-help-circle"></i>FAQ</a>
+    <a href="kerjasama.html" class="nav-item"><i class="ti ti-heart-handshake"></i>Kerjasama</a>
+    <a href="contact.html" class="nav-item active"><i class="ti ti-mail"></i>Contact</a>
+    <div style="flex:1"></div>
+    <div style="padding: 0 16px 20px;">
+      <button onclick="konfirmasiLogout()" style="width:100%;display:flex;align-items:center;justify-content:center;margin-top:15px;gap:8px;padding:10px 16px;background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:10px;font-size:13px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:all 0.15s;"
+        onmouseover="this.style.background='rgba(255,255,255,0.18)';this.style.borderColor='rgba(255,255,255,0.4)'"
+        onmouseout="this.style.background='rgba(255,255,255,0.1)';this.style.borderColor='rgba(255,255,255,0.2)'">
+        <i class="ti ti-logout" style="font-size:17px"></i>Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL LOGOUT -->
+  <div id="logoutModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:1000;align-items:center;justify-content:center;">
+    <div style="background:#fff;border-radius:16px;padding:28px;width:320px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.2);">
+      <div style="width:52px;height:52px;background:#FEF2F2;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+        <i class="ti ti-logout" style="font-size:24px;color:#ef4444"></i>
+      </div>
+      <div style="font-size:16px;font-weight:700;margin-bottom:8px">Yakin ingin logout?</div>
+      <div style="font-size:13px;color:#64748B;margin-bottom:24px">Kamu akan keluar dari Admin Panel IMMAPA.</div>
+      <div style="display:flex;gap:10px;">
+        <button onclick="tutupModal()" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.1);background:transparent;color:#64748B;font-size:13px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">Batal</button>
+        <a href="login.html" style="flex:1;padding:10px;border-radius:10px;background:#ef4444;color:#fff;font-size:13px;font-weight:600;text-decoration:none;display:flex;align-items:center;justify-content:center;">Ya, Logout</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <!-- HEADER -->
+    <div class="page-header">
+      <div>
+        <div class="page-title">Kelola Contact</div>
+        <div class="page-sub">Informasi kontak & media sosial IMMAPA</div>
+      </div>
+    </div>
+
+    <!-- INFO BANNER -->
+    <div class="info-banner">
+      <i class="ti ti-info-circle"></i>
+      <div class="info-banner-text">
+        <strong>Halaman ini bersifat singleton.</strong>
+        Hanya ada satu data kontak yang tersimpan. Field WhatsApp, Instagram, dan Email wajib diisi.
+        Field lainnya bersifat opsional — kosongkan jika platform tersebut tidak digunakan.
+      </div>
+    </div>
+
+    <!-- METRICS -->
+    <div class="metrics">
+      <div class="metric-card">
+        <div class="metric-icon" style="background:#DBEAFE">
+          <i class="ti ti-address-book" style="color:#1E3A8A"></i>
+        </div>
+        <div class="metric-val" id="m-cp">-</div>
+        <div class="metric-label">Nama Contact Person</div>
+        <div class="metric-trend" style="color:var(--accent)">Identitas kontak</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon" style="background:var(--green-bg)">
+          <i class="ti ti-check" style="color:var(--green)"></i>
+        </div>
+        <div class="metric-val" id="m-terisi">0</div>
+        <div class="metric-label">Platform Terisi</div>
+        <div class="metric-trend" style="color:var(--green)">Dari 7 platform</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon" style="background:var(--amber-bg)">
+          <i class="ti ti-alert-circle" style="color:var(--amber)"></i>
+        </div>
+        <div class="metric-val" id="m-kosong">0</div>
+        <div class="metric-label">Platform Kosong</div>
+        <div class="metric-trend" style="color:var(--amber)">Belum diisi</div>
+      </div>
+    </div>
+
+    <!-- CONTACT PREVIEW -->
+    <div class="contact-preview">
+      <div class="contact-preview-header">
+        <i class="ti ti-id-badge"></i>
+        <span>Preview Tampilan Kontak</span>
+      </div>
+      <div class="contact-preview-body">
+        <!-- Profile bar -->
+        <div class="cp-profile">
+          <div class="cp-avatar"><i class="ti ti-user"></i></div>
+          <div>
+            <div class="cp-name" id="prev-nama">IMMAPA</div>
+            <div class="cp-sub">Contact Person Organisasi</div>
+          </div>
+        </div>
+        <!-- Social chips -->
+        <div class="social-chips" id="prev-chips"></div>
+      </div>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="form-card">
+      <div class="form-card-header">
+        <div class="form-card-title">
+          <i class="ti ti-edit"></i>
+          Edit Informasi Kontak
+        </div>
+        <span class="save-status-badge" id="saveStatus">Belum disimpan</span>
+      </div>
+      <div class="form-card-body">
+
+        <!-- Identitas -->
+        <div class="form-section-label">Identitas Contact Person</div>
+        <div class="form-grid">
+          <div class="field form-full">
+            <label><i class="ti ti-user" style="color:var(--accent)"></i> Nama Contact Person <span class="req">*</span></label>
+            <div class="input-wrap">
+              <i class="ti ti-user input-icon" style="color:var(--accent)"></i>
+              <input id="nama_cp" placeholder="Contoh: IMMAPA" oninput="markUnsaved(); livePreview()">
+            </div>
+          </div>
+        </div>
+
+        <!-- Kontak Utama -->
+        <div class="form-section-label">Kontak Utama</div>
+        <div class="form-grid">
+          <div class="field">
+            <label><i class="ti ti-brand-whatsapp" style="color:var(--wa)"></i> WhatsApp <span class="req">*</span></label>
+            <div class="input-wrap">
+              <i class="ti ti-brand-whatsapp input-icon" style="color:var(--wa)"></i>
+              <input id="whatsapp" placeholder="628123456789" oninput="markUnsaved(); livePreview()">
+            </div>
+            <div class="hint">Format nomor internasional tanpa + (contoh: 628123456789)</div>
+          </div>
+          <div class="field">
+            <label><i class="ti ti-mail" style="color:var(--mail)"></i> Email <span class="req">*</span></label>
+            <div class="input-wrap">
+              <i class="ti ti-mail input-icon" style="color:var(--mail)"></i>
+              <input id="email" type="email" placeholder="immapa@gmail.com" oninput="markUnsaved(); livePreview()">
+            </div>
+          </div>
+        </div>
+
+        <!-- Media Sosial -->
+        <div class="form-section-label">Media Sosial</div>
+        <div class="form-grid">
+          <div class="field">
+            <label><i class="ti ti-brand-instagram" style="color:var(--ig)"></i> Instagram <span class="req">*</span></label>
+            <div class="input-wrap">
+              <i class="ti ti-brand-instagram input-icon" style="color:var(--ig)"></i>
+              <input id="instagram" placeholder="@immapa" oninput="markUnsaved(); livePreview()">
+            </div>
+            <div class="hint">Dengan atau tanpa @</div>
+          </div>
+          <div class="field">
+            <label><i class="ti ti-brand-youtube" style="color:var(--yt)"></i> YouTube <span style="color:var(--muted);font-size:10px">(opsional)</span></label>
+            <div class="input-wrap">
+              <i class="ti ti-brand-youtube input-icon" style="color:var(--yt)"></i>
+              <input id="youtube" placeholder="https://youtube.com/@immapa" oninput="markUnsaved(); livePreview()">
+            </div>
+          </div>
+          <div class="field">
+            <label><i class="ti ti-brand-tiktok" style="color:var(--tk)"></i> TikTok <span style="color:var(--muted);font-size:10px">(opsional)</span></label>
+            <div class="input-wrap">
+              <i class="ti ti-brand-tiktok input-icon" style="color:#000"></i>
+              <input id="tiktok" placeholder="@immapa" oninput="markUnsaved(); livePreview()">
+            </div>
+          </div>
+          <div class="field">
+            <label><i class="ti ti-brand-spotify" style="color:var(--sp)"></i> Spotify <span style="color:var(--muted);font-size:10px">(opsional)</span></label>
+            <div class="input-wrap">
+              <i class="ti ti-brand-spotify input-icon" style="color:var(--sp)"></i>
+              <input id="spotify" placeholder="https://open.spotify.com/show/..." oninput="markUnsaved(); livePreview()">
+            </div>
+          </div>
+          <div class="field">
+            <label><i class="ti ti-brand-line" style="color:var(--ln)"></i> Line <span style="color:var(--muted);font-size:10px">(opsional)</span></label>
+            <div class="input-wrap">
+              <i class="ti ti-brand-line input-icon" style="color:var(--ln)"></i>
+              <input id="line" placeholder="@immapa" oninput="markUnsaved(); livePreview()">
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-save" onclick="saveData()">
+          <i class="ti ti-device-floppy"></i>
+          <span id="saveBtnLabel">Simpan Kontak</span>
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i class="ti ti-check" id="toastIcon"></i>
+  <span id="toastMsg">Berhasil!</span>
+</div>
+
+<script>
+  function konfirmasiLogout() { document.getElementById('logoutModal').style.display = 'flex'; }
+  function tutupModal() { document.getElementById('logoutModal').style.display = 'none'; }
+  document.getElementById('logoutModal').addEventListener('click', function(e) { if (e.target === this) tutupModal(); });
+</script>
+
+<script type="module" src="../assets/js/contact.js"></script>
+</body>
+</html>
